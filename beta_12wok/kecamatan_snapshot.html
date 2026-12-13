@@ -17,14 +17,14 @@
 </head><body>
 <header class="toolbar"><strong>INARA &nbsp; / &nbsp; KECAMATAN INTELLIGENCE</strong><div class="actions"><label for="djpMode" style="font-size:12px">DJP:</label><select id="djpMode"><option value="mtd">MTD terkini</option><option value="fm1">FM bulan lalu</option></select><button id="downloadPNG" class="download">Download PNG</button><button id="downloadCSV">Download Detail CSV</button><button id="back">Kembali</button></div></header>
 <main class="sheet" id="capture">
- <div class="heading"><div><div class="eyebrow">HOUSEHOLD REGION BALINUSRA · PERFORMANCE BY ARCHETYPE</div><h1 id="place">Kecamatan Performance Snapshot</h1><div class="sub" id="location">Memuat informasi wilayah…</div><div class="sub" id="period">Sales MoM</div></div><div class="stamp">INARA PERFORMANCE SNAPSHOT<br><b id="stamp">—</b><div id="djpLabel">DJP: —</div></div></div>
+ <div class="heading"><div><div class="eyebrow">HOUSEHOLD REGION BALINUSRA · PERFORMANCE BY ARCHETYPE</div><h1 id="place">Kecamatan Performance Snapshot</h1><div class="sub" id="location">Memuat informasi wilayah…</div><div class="sub" id="period">Sales MoM</div></div><div class="stamp">INARA PERFORMANCE SNAPSHOT · V14<br><b id="stamp">—</b><div id="djpLabel">DJP: —</div></div></div>
  <div class="status" id="status"></div>
  <section class="section"><div class="section-head"><h2>01 &nbsp; SALES PERFORMANCE</h2><span>Perbandingan sesuai filter Archetype</span></div><div class="kpis" id="sales"></div><div class="strip" id="conversions"></div></section>
  <section class="section"><div class="section-head"><h2>02 &nbsp; NETWORK & ODP</h2><span>Snapshot ODP terbaru · ODP unik</span></div><div class="kpis six" id="network"></div><div id="occupancy" style="font-size:11px;color:#65788f;margin:10px 1px 0"></div></section>
  <div class="bottom"><section class="section"><div class="section-head"><h2>03 &nbsp; FIELD EXECUTION</h2><span>DJP & Sales Force</span></div><div class="kpis" id="field"></div><div class="bar-header"><span>DJP Coverage · ODP dikunjungi</span><span id="coverage">—</span></div><div class="bar"><div id="coverageBar"></div></div></section><section class="section"><div class="section-head"><h2>04 &nbsp; PRIORITAS AKSI</h2><span>ODP belum dikunjungi</span></div><div class="priorities" id="priority"></div></section></div>
  
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<!-- PNG library is loaded only when Download PNG is clicked. -->
 <script>
 (function(){'use strict';
 const p=new URLSearchParams(location.search), $=id=>document.getElementById(id), nf=new Intl.NumberFormat('id-ID');
@@ -40,6 +40,8 @@ function stripItem(label,val){const e=document.createElement('div');e.className=
 function priority(label,desc,value){const d=document.createElement('div');d.className='priority';const t=document.createElement('div');const a=document.createElement('span');a.textContent=label;const b=document.createElement('small');b.textContent=desc;t.append(a,b);const v=document.createElement('strong');v.textContent=fmt(value);d.append(t,v);return d;}
 function growth(x){const n=num(x);return (n>0?'+':'')+pct(n);}
 function error(s){$('status').style.display='block';txt('status',s);}
+window.addEventListener('error',function(ev){error('Snapshot error: '+(ev.message||'JavaScript gagal dijalankan'));});
+window.addEventListener('unhandledrejection',function(ev){error('Data gagal diproses: '+String(ev.reason||'unknown'));});
 function drawSales(){
  cards('sales',[
  ['IO',fmt(sale.curr_IO),growth(sale.growth_IO),num(sale.growth_IO)],['RE',fmt(sale.curr_RE),growth(sale.growth_RE),num(sale.growth_RE)],
@@ -74,14 +76,14 @@ async function load(){
  txt('place','KECAMATAN '+kec);txt('location',kab+' · Branch '+branch+' · Archetype '+(p.get('archetype')||'—'));
  txt('period','Sales '+(p.get('period')==='MTD'?'MoM':p.get('period')||'MoM')+' · '+(p.get('current')||'—')+' dibanding '+(p.get('previous')||'—'));
  txt('stamp',p.get('report')||'—');drawSales();
- try{const r=await fetch('inara_assets/kecamatan_odp_summary.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);summary=await r.json();odps=(summary.rows||[]).find(x=>x.branch_key===branch&&x.kabupaten_key===kab&&x.kecamatan_key===kec)||null;if(!odps)error('ODP belum terpetakan untuk Kecamatan ini. Sales tetap tersedia.');drawOdp();}
+ try{const abort=new AbortController();const timer=setTimeout(()=>abort.abort(),15000);let r;try{r=await fetch('inara_assets/kecamatan_odp_summary.json',{cache:'no-store',signal:abort.signal});}finally{clearTimeout(timer);}if(!r.ok)throw new Error('HTTP '+r.status);summary=await r.json();odps=(summary.rows||[]).find(x=>x.branch_key===branch&&x.kabupaten_key===kab&&x.kecamatan_key===kec)||null;if(!odps)error('ODP belum terpetakan untuk Kecamatan ini. Sales tetap tersedia.');drawOdp();}
  catch(e){error('Data ODP tidak dapat dimuat. Jika halaman dibuka dari file lokal (file:///), gunakan hasil GitHub Pages atau localhost agar fetch JSON berfungsi. '+e.message);drawOdp();}
 }
 $('djpMode').addEventListener('change',drawOdp);
 $('back').addEventListener('click',()=>{if(history.length>1)history.back();else location.href='index.html';});
 $('downloadPNG').addEventListener('click',async()=>{
  const b=$('downloadPNG');b.disabled=true;b.textContent='Membuat gambar…';
- try{if(typeof html2canvas!=='function')throw new Error('Library PNG belum tersedia. Pastikan internet aktif.');
+ try{if(typeof html2canvas!=='function'){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';script.onload=resolve;script.onerror=()=>reject(new Error('Library PNG gagal dimuat'));document.head.appendChild(script);setTimeout(()=>reject(new Error('Library PNG timeout')),12000);});}if(typeof html2canvas!=='function')throw new Error('Library PNG tidak tersedia');
  const canvas=await html2canvas($('capture'),{scale:2.5,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:Math.max(1280,document.documentElement.clientWidth)});
  const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='INARA_Snapshot_'+[branch,kab,kec].join('_').replace(/[^A-Za-z0-9_-]+/g,'_')+'.png';document.body.appendChild(a);a.click();a.remove();}
  catch(e){error('Download PNG gagal: '+e.message);}finally{b.disabled=false;b.textContent='Download PNG';}
