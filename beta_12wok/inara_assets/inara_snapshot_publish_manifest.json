@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "sha256": {
-    "index.html": "3c6f6b2281ccfd451a660c9a09002a533eac22057f7cd72a9e8fbca1287efd95",
-    "kecamatan_snapshot.html": "f268f9618299c97510e2f6d66b1c42659b6b9da9a7c57c5bf9e666f989672bbe",
+    "index.html": "f33229a7f7819df663db897553cec41e9ca5f2a594f71066d26187cfb116bf32",
+    "kecamatan_snapshot.html": "73e88d3858400911d60cece878542d54a19f1fa5daec506fff97f7e7accb33c2",
     "inara_assets/kecamatan_odp_detail.json": "a7a978c7c4faae3c973d97aeb733fe4e7b1894321482170678aa52c508133773",
     "inara_assets/kecamatan_odp_audit.json": "b179d97f9e02abee329ff8a6fc423f641da5944211c77786bde5352d38f797ad",
     "inara_assets/archetype_kecamatan_denpasar.json": "2b9feb3f18f6df3aa0906a6f30e1a40bcc42e782acca4e424dfb359dcf6548dd",

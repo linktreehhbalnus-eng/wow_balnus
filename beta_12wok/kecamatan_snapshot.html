@@ -17,7 +17,7 @@
 </head><body>
 <header class="toolbar"><strong>INARA &nbsp; / &nbsp; KECAMATAN INTELLIGENCE</strong><div class="actions"><label for="djpMode" style="font-size:12px">DJP:</label><select id="djpMode"><option value="mtd">MTD terkini</option><option value="fm1">FM bulan lalu</option></select><button id="downloadPNG" class="download">Download PNG</button><button id="downloadCSV">Download Detail CSV</button><button id="back">Kembali</button></div></header>
 <main class="sheet" id="capture">
- <div class="heading"><div><div class="eyebrow">HOUSEHOLD REGION BALINUSRA · PERFORMANCE BY ARCHETYPE</div><h1 id="place">Kecamatan Performance Snapshot</h1><div class="sub" id="location">Memuat informasi wilayah…</div><div class="sub" id="period">Sales FM vs FM</div></div><div class="stamp">INARA PERFORMANCE SNAPSHOT<br><b id="stamp">—</b><div id="djpLabel">DJP: —</div></div></div>
+ <div class="heading"><div><div class="eyebrow">HOUSEHOLD REGION BALINUSRA · PERFORMANCE BY ARCHETYPE</div><h1 id="place">Kecamatan Performance Snapshot</h1><div class="sub" id="location">Memuat informasi wilayah…</div><div class="sub" id="period">Sales MoM</div></div><div class="stamp">INARA PERFORMANCE SNAPSHOT<br><b id="stamp">—</b><div id="djpLabel">DJP: —</div></div></div>
  <div class="status" id="status"></div>
  <section class="section"><div class="section-head"><h2>01 &nbsp; SALES PERFORMANCE</h2><span>Perbandingan sesuai filter Archetype</span></div><div class="kpis" id="sales"></div><div class="strip" id="conversions"></div></section>
  <section class="section"><div class="section-head"><h2>02 &nbsp; NETWORK & ODP</h2><span>Snapshot ODP terbaru · ODP unik</span></div><div class="kpis six" id="network"></div><div id="occupancy" style="font-size:11px;color:#65788f;margin:10px 1px 0"></div></section>
@@ -71,7 +71,7 @@ let summary={};
 async function load(){
  if(!branch||!kab||!kec){error('Parameter wilayah belum lengkap. Buka dari tabel Kecamatan pada menu Archetype Performance.');return;}
  txt('place','KECAMATAN '+kec);txt('location',kab+' · Branch '+branch+' · Archetype '+(p.get('archetype')||'—'));
- txt('period','Sales '+(p.get('period')==='FM'?'FM vs FM':p.get('period')||'FM')+' · '+(p.get('current')||'—')+' dibanding '+(p.get('previous')||'—'));
+ txt('period','Sales '+(p.get('period')==='MTD'?'MoM':p.get('period')||'MoM')+' · '+(p.get('current')||'—')+' dibanding '+(p.get('previous')||'—'));
  txt('stamp',p.get('report')||'—');drawSales();
  try{const r=await fetch('inara_assets/kecamatan_odp_summary.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);summary=await r.json();odps=(summary.rows||[]).find(x=>x.branch_key===branch&&x.kabupaten_key===kab&&x.kecamatan_key===kec)||null;if(!odps)error('ODP belum terpetakan untuk Kecamatan ini. Sales tetap tersedia.');drawOdp();}
  catch(e){error('Data ODP tidak dapat dimuat. Jika halaman dibuka dari file lokal (file:///), gunakan hasil GitHub Pages atau localhost agar fetch JSON berfungsi. '+e.message);drawOdp();}

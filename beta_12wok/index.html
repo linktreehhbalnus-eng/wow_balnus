@@ -529,7 +529,7 @@ body.arch-snapshot-open{overflow:hidden!important}
     <p style="margin:4px 0 10px;color:#555;font-size:12px;">IO–RE–PS per kota/kabupaten berdasarkan archetype.</p>
     <div class="arch-controls">
       <div><div>REPORT PERIODE</div><input id="archReportDate" type="date"></div>
-      <div><div>Period</div><select id="archPeriod"><option value="FM" selected>FM vs FM</option><option value="WoW">WoW</option><option value="YOY">YoY</option><option value="YTD">YTD</option></select></div>
+      <div><div>Period</div><select id="archPeriod"><option value="MTD" selected>MoM (MTD vs MTD-1)</option><option value="WoW">WoW</option><option value="YOY">YoY</option><option value="YTD">YTD</option></select></div>
       <div><div>Branch</div><select id="archBranch"><option value="ALL BRANCH">ALL BRANCH</option></select></div>
       <div><div>Archetype</div><select id="archType"><option value="ALL ARCHETYPE">ALL ARCHETYPE</option></select></div>
       <div><div>Channel</div><select id="archChannel"><option value="ALL CHANNEL">ALL CHANNEL</option></select></div>
@@ -658,6 +658,7 @@ body.arch-snapshot-open{overflow:hidden!important}
 </div>
 
 <div id="kpiDefinitionModal" class="kpi-modal" onclick="if(event.target===this)closeKpiDefinition()"><div class="kpi-modal-card"><button class="kpi-modal-close" onclick="closeKpiDefinition()">✕ Close</button><h2>INARA KPI Definition</h2><div class="kpi-def-row"><b>Avg Daily MTD</b>Total transaksi tanggal 1 sampai tanggal update dibagi jumlah hari berjalan.</div><div class="kpi-def-row"><b>DoD</b>Hari update dibanding hari kalender sebelumnya.</div><div class="kpi-def-row"><b>WoW</b>Senin sampai hari update minggu berjalan dibanding Senin sampai weekday yang sama minggu sebelumnya.</div><div class="kpi-def-row"><b>MoM</b>Tanggal 1 sampai tanggal update dibanding tanggal 1 sampai tanggal yang sama bulan sebelumnya.</div><div class="kpi-def-row"><b>Perubahan Rasio</b>Ditampilkan dalam percentage point (ppt).</div></div></div>
+
 
 
 
@@ -1481,25 +1482,16 @@ function initArchetypePage(){
 function archGrowth(v){v=parseFloat(v||0);var cls=v<0?'arch-neg':'arch-pos';return '<span class="'+cls+'">'+pct(v)+'</span>';}
 function archWindow(report,period){
  var p=landingPeriods(report);
- if(period==='WoW')return {cs:p.wowStart,ce:p.wowEnd,ps:p.wow1Start,pe:p.wow1End};
- if(period==='YOY')return {cs:p.mtdStart,ce:p.mtdEnd,ps:p.pyStart,pe:p.pyEnd};
- if(period==='YTD')return {cs:p.ytdStart,ce:p.mtdEnd,ps:p.ytd1Start,pe:p.ytd1End};
- // FM vs FM: tanggal yang dipilih pada tengah bulan = FM bulan lalu vs FM dua bulan lalu.
- // Jika tanggal terpilih adalah akhir bulan kalender, bulan itu boleh menjadi FM.
- // Berlaku identik untuk Kabupaten dan seluruh Kecamatan, tanpa normalisasi hari.
- var y=report.getFullYear(),m=report.getMonth();
- var monthEnd=new Date(y,m+1,0),completed=report.getDate()===monthEnd.getDate();
- var currentStart=completed?new Date(y,m,1):new Date(y,m-1,1);
- var currentEnd=completed?monthEnd:new Date(y,m,0);
- var previousStart=new Date(currentStart.getFullYear(),currentStart.getMonth()-1,1);
- var previousEnd=new Date(currentStart.getFullYear(),currentStart.getMonth(),0);
- return {cs:currentStart,ce:currentEnd,ps:previousStart,pe:previousEnd,comparison:'FM'};
+ if(period==='WoW')return {cs:p.wowStart,ce:p.wowEnd,ps:p.wow1Start,pe:p.wow1End,comparison:'WoW'};
+ if(period==='YOY')return {cs:p.mtdStart,ce:p.mtdEnd,ps:p.pyStart,pe:p.pyEnd,comparison:'YOY'};
+ if(period==='YTD')return {cs:p.ytdStart,ce:p.mtdEnd,ps:p.ytd1Start,pe:p.ytd1End,comparison:'YTD'};
+ return {cs:p.mtdStart,ce:p.mtdEnd,ps:p.mtd1Start,pe:p.mtd1End,comparison:'MTD'};
 }
 function archTarget(city,month){var found=null;(archetypeData.targets||[]).forEach(function(t){if(t.kabupaten_key===city&&+t.month===month)found=t;});return found||{};}
 function filterArchetypeRows(){
  var period=document.getElementById('archPeriod').value,report=landingDate(document.getElementById('archReportDate').value||archetypeData.max_date),w=archWindow(report,period),br=document.getElementById('archBranch').value,ar=document.getElementById('archType').value,ch=document.getElementById('archChannel').value,groups={};
  (archetypeData.daily||[]).forEach(function(d){if(br!=='ALL BRANCH'&&d.branch_key!==br)return;if(ar!=='ALL ARCHETYPE'&&d.archetype!==ar)return;if(d.filter_channel!==ch)return;var inCurr=d.date>=landingIso(w.cs)&&d.date<=landingIso(w.ce),inPrev=d.date>=landingIso(w.ps)&&d.date<=landingIso(w.pe);if(!inCurr&&!inPrev)return;var key=[d.branch_key,d.archetype,d.kabupaten_key].join('|'),r=groups[key]||(groups[key]={branch_key:d.branch_key,archetype:d.archetype,kabupaten_key:d.kabupaten_key,curr_IO:0,prev_IO:0,curr_RE:0,prev_RE:0,curr_PS:0,prev_PS:0,curr_revenue:0,prev_revenue:0,ps_le20:0,prev_ps_le20:0,ps_gt20:0,prev_ps_gt20:0});var side=inCurr?'curr_':'prev_';r[side+d.metric]+=+d.actual||0;if(d.metric==='PS'){if(inCurr){r.curr_revenue+=+d.revenue||0;r.ps_le20+=+d.ps_le20||0;r.ps_gt20+=+d.ps_gt20||0;}else{r.prev_revenue+=+d.revenue||0;r.prev_ps_le20+=+d.ps_le20||0;r.prev_ps_gt20+=+d.ps_gt20||0;}}});
- return Object.keys(groups).map(function(k){var r=groups[k],t=archTarget(r.kabupaten_key,w.comparison==='FM'?w.cs.getMonth()+1:report.getMonth()+1);['IO','RE','PS'].forEach(function(m){r['growth_'+m]=sfGrowth(r['curr_'+m],r['prev_'+m]);});r.growth_revenue=sfGrowth(r.curr_revenue,r.prev_revenue);r.ps_re=r.curr_RE?r.curr_PS/r.curr_RE*100:0;r.prev_ps_re=r.prev_RE?r.prev_PS/r.prev_RE*100:0;r.pct_le20=r.curr_PS?r.ps_le20/r.curr_PS*100:0;r.pct_gt20=r.curr_PS?r.ps_gt20/r.curr_PS*100:0;r.target_ps=t.target_ps;r.target_ps_le20=t.target_ps_le20;r.target_ps_gt20=t.target_ps_gt20;r.achievement_ps=r.target_ps?r.curr_PS/r.target_ps*100:null;r.achievement_ps_le20=r.target_ps_le20?r.ps_le20/r.target_ps_le20*100:null;r.achievement_ps_gt20=r.target_ps_gt20?r.ps_gt20/r.target_ps_gt20*100:null;return r;});
+ return Object.keys(groups).map(function(k){var r=groups[k],t=archTarget(r.kabupaten_key,w.cs.getMonth()+1);['IO','RE','PS'].forEach(function(m){r['growth_'+m]=sfGrowth(r['curr_'+m],r['prev_'+m]);});r.growth_revenue=sfGrowth(r.curr_revenue,r.prev_revenue);r.ps_re=r.curr_RE?r.curr_PS/r.curr_RE*100:0;r.prev_ps_re=r.prev_RE?r.prev_PS/r.prev_RE*100:0;r.pct_le20=r.curr_PS?r.ps_le20/r.curr_PS*100:0;r.pct_gt20=r.curr_PS?r.ps_gt20/r.curr_PS*100:0;r.target_ps=t.target_ps;r.target_ps_le20=t.target_ps_le20;r.target_ps_gt20=t.target_ps_gt20;r.achievement_ps=r.target_ps?r.curr_PS/r.target_ps*100:null;r.achievement_ps_le20=r.target_ps_le20?r.ps_le20/r.target_ps_le20*100:null;r.achievement_ps_gt20=r.target_ps_gt20?r.ps_gt20/r.target_ps_gt20*100:null;return r;});
 }
 function archMove(v,isPpt){
  v=Number(v)||0;
@@ -1595,12 +1587,9 @@ function archKecamatanSubtable(parent){
  var differences=diffNames.map(function(x){var gap=totals[x[1]]-(Number(parent[x[1]])||0);return x[0]+': '+(gap>0?'+':'')+(x[0]==='Revenue'?rupiahRevenue(gap):val(gap));});
  var previousDifferences=[['IO','prev_IO'],['RE','prev_RE'],['PS','prev_PS'],['Revenue','prev_revenue']].map(function(x){return totals[x[1]]-(Number(parent[x[1]])||0);});
  var window=archWindow(landingDate(document.getElementById('archReportDate').value||archetypeData.max_date),document.getElementById('archPeriod').value);
- var isFM=window.comparison==='FM';
- var label=(document.getElementById('archPeriod') ? ({'FM':'FM','WoW':'WoW','YOY':'YoY','YTD':'YTD'}[document.getElementById('archPeriod').value] || 'FM') : 'FM');
- var periodNote=isFM?
-  ('FM '+landingIso(window.ps).slice(0,7)+' → FM '+landingIso(window.cs).slice(0,7)):
-  (label+' · '+landingIso(window.ps)+' s.d. '+landingIso(window.pe)+' → '+landingIso(window.cs)+' s.d. '+landingIso(window.ce));
- // The ranking remains based on current-period Revenue, irrespective of selected comparison.
+ var periodKey=document.getElementById('archPeriod').value;
+ var label=({'MTD':'MoM','WoW':'WoW','YOY':'YoY','YTD':'YTD'})[periodKey] || 'MoM';
+ var periodNote=label+' · '+landingIso(window.cs)+' s.d. '+landingIso(window.ce)+' vs '+landingIso(window.ps)+' s.d. '+landingIso(window.pe);
  var h='<div class="arch-kec-panel"><div class="arch-kec-heading"><b>Kecamatan · '+landingEsc(parent.kabupaten_key)+'</b><span>'+periodNote+' · Urut berdasarkan Revenue</span></div>';
  function compactMetric(previous,current,change,money){
   var before=money?rupiahRevenue(previous):count(previous),after=money?rupiahRevenue(current):count(current);
