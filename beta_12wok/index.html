@@ -124,7 +124,28 @@ label{display:block;margin:4px 0}
 .arch-kec-table tr:nth-child(even) td{background:#f8fafc}
 .arch-kec-unmapped td{background:#fff7e6!important;font-weight:700;color:#92400e!important}.arch-kec-audit{font-size:10px;line-height:1.5;color:#586a7d;padding-top:8px;white-space:normal}
 
-.arch-neg{color:#c00000;font-weight:bold}.arch-pos{color:#006100;font-weight:bold}
+
+/* V10: Kecamatan summary: compact, readable, no full-width empty columns */
+.arch-table .arch-kec-expand-row>td{background:#f5f7fb!important;padding:12px 14px!important;text-align:left!important}
+.arch-kec-panel{max-width:840px;width:100%;margin:0;padding:0;color:#172c49}
+.arch-kec-panel .arch-kec-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 8px;max-width:840px;font-size:13px;font-weight:750}
+.arch-kec-panel .arch-kec-heading span{font-size:11px;color:#64748b;text-align:right;font-weight:400}
+.arch-kec-panel .arch-kec-scroll{width:100%;max-width:840px;overflow-x:auto!important;border:1px solid #dce3ed;border-radius:8px;background:#fff}
+.arch-kec-panel .arch-kec-table{width:100%!important;min-width:620px!important;max-width:840px!important;table-layout:fixed;border-collapse:collapse;font:12px/1.35 Arial,sans-serif!important}
+.arch-kec-panel .arch-kec-table th{padding:9px 9px!important;background:#263e61!important;color:#fff!important;text-align:right!important;white-space:nowrap!important;font-size:12px!important;font-weight:700}
+.arch-kec-panel .arch-kec-table th:first-child{text-align:left!important}
+.arch-kec-panel .arch-kec-table td{padding:8px 9px!important;text-align:right!important;white-space:nowrap!important;vertical-align:middle;font-size:12px!important;border-bottom:1px solid #edf0f5!important}
+.arch-kec-panel .arch-kec-table td:first-child{text-align:left!important;white-space:normal!important}
+.arch-kec-panel .arch-kec-table tr:nth-child(even) td{background:#f7f9fc!important}
+.arch-kec-panel .arch-kec-table tr:hover td{background:#edf5ff!important}
+.arch-kec-panel .arch-kec-table .arch-snap-link{font-size:12px!important;color:#195488!important;font-weight:700!important;text-decoration:none!important}
+.arch-kec-panel .arch-kec-table .arch-snap-link:hover{text-decoration:underline!important}
+.arch-kec-panel .arch-kec-small{display:block;margin-top:3px;color:#64748b;font-size:10px;line-height:1.25;font-variant-numeric:tabular-nums}
+.arch-kec-panel .arch-kec-small .arch-pos,.arch-kec-panel .arch-kec-small .arch-neg{font-size:10px;font-weight:700}
+.arch-kec-panel .arch-kec-current{font-weight:800;font-size:13px;letter-spacing:-.15px;color:#142a4a;font-variant-numeric:tabular-nums}
+.arch-kec-panel .arch-kec-audit{max-width:840px;font-size:10px!important;margin:7px 0 0!important;padding:7px 9px!important;line-height:1.45!important}
+@media(max-width:700px){.arch-kec-panel .arch-kec-heading{display:block}.arch-kec-panel .arch-kec-heading span{display:block;text-align:left;margin-top:2px}.arch-kec-panel .arch-kec-table{min-width:600px!important}}
+\n.arch-neg{color:#c00000;font-weight:bold}.arch-pos{color:#006100;font-weight:bold}
 .squad-page{position:absolute;inset:0;background:#eef1f5;display:none;overflow:auto;padding:16px;box-sizing:border-box}
 .squad-shell{max-width:1500px;margin:0 auto}
 .squad-head{background:linear-gradient(110deg,#101820,#24364b);color:white;border-radius:20px;padding:18px 22px;box-shadow:0 10px 28px rgba(16,24,32,.22)}
@@ -637,6 +658,7 @@ body.arch-snapshot-open{overflow:hidden!important}
 </div>
 
 <div id="kpiDefinitionModal" class="kpi-modal" onclick="if(event.target===this)closeKpiDefinition()"><div class="kpi-modal-card"><button class="kpi-modal-close" onclick="closeKpiDefinition()">✕ Close</button><h2>INARA KPI Definition</h2><div class="kpi-def-row"><b>Avg Daily MTD</b>Total transaksi tanggal 1 sampai tanggal update dibagi jumlah hari berjalan.</div><div class="kpi-def-row"><b>DoD</b>Hari update dibanding hari kalender sebelumnya.</div><div class="kpi-def-row"><b>WoW</b>Senin sampai hari update minggu berjalan dibanding Senin sampai weekday yang sama minggu sebelumnya.</div><div class="kpi-def-row"><b>MoM</b>Tanggal 1 sampai tanggal update dibanding tanggal 1 sampai tanggal yang sama bulan sebelumnya.</div><div class="kpi-def-row"><b>Perubahan Rasio</b>Ditampilkan dalam percentage point (ppt).</div></div></div>
+
 
 
 
@@ -1571,15 +1593,31 @@ function archKecamatanSubtable(parent){
  var previousDifferences=[['IO','prev_IO'],['RE','prev_RE'],['PS','prev_PS'],['Revenue','prev_revenue']].map(function(x){return totals[x[1]]-(Number(parent[x[1]])||0);});
  var window=archWindow(landingDate(document.getElementById('archReportDate').value||archetypeData.max_date),document.getElementById('archPeriod').value);
  var isFM=window.comparison==='FM';
- var periodNote=isFM?'FM '+landingIso(window.ps).slice(0,7)+' vs FM '+landingIso(window.cs).slice(0,7):'Angka periode sebelumnya / periode ini';
- var h='<div class="arch-kec-heading"><b>↳ Detail Kecamatan — '+landingEsc(parent.kabupaten_key)+'</b><span>'+periodNote+'; ranking Revenue terbesar</span></div>';
- h+='<div class="arch-kec-scroll"><table class="arch-kec-table"><thead><tr><th>Kecamatan</th><th>IO M-1 / M</th><th>IO MoM</th><th>RE M-1 / M</th><th>RE MoM</th><th>PS M-1 / M</th><th>PS MoM</th><th>Revenue M-1 / M</th><th>Revenue MoM</th><th>PS to RE</th></tr></thead><tbody>';
- rows.forEach(function(r){var open=archSnapshotSelection===archKecKey(parent)+'||'+r.kecamatan_key;var snapP=encodeURIComponent(archKecKey(parent)),snapK=encodeURIComponent(r.kecamatan_key);h+='<tr'+(r.kecamatan_key==='UNMAPPED'?' class="arch-kec-unmapped"':'')+'><td><button type="button" class="arch-snap-link" onclick="toggleKecamatanSnapshot(\''+snapP+'\',\''+snapK+'\')">'+(open?'▾ ':'▸ ')+landingEsc(r.kecamatan_key)+'</button></td><td>'+pair(r.prev_IO,r.curr_IO)+'</td><td>'+archMove(r.growth_IO,false)+'</td><td>'+pair(r.prev_RE,r.curr_RE)+'</td><td>'+archMove(r.growth_RE,false)+'</td><td>'+pair(r.prev_PS,r.curr_PS)+'</td><td>'+archMove(r.growth_PS,false)+'</td><td title="M-1 '+rupiahRevenueFull(r.prev_revenue)+' | M '+rupiahRevenueFull(r.curr_revenue)+'">'+rupiahRevenue(r.prev_revenue)+' / <b>'+rupiahRevenue(r.curr_revenue)+'</b></td><td>'+archMove(r.growth_revenue,false)+'</td><td>'+pct(r.ps_re)+'</td></tr>';});
+ var label=archPeriodLabel();
+ var periodNote=isFM?
+  ('FM '+landingIso(window.ps).slice(0,7)+' → FM '+landingIso(window.cs).slice(0,7)):
+  (label+' · '+landingIso(window.ps)+' s.d. '+landingIso(window.pe)+' → '+landingIso(window.cs)+' s.d. '+landingIso(window.ce));
+ // The ranking remains based on current-period Revenue, irrespective of selected comparison.
+ var h='<div class="arch-kec-panel"><div class="arch-kec-heading"><b>Kecamatan · '+landingEsc(parent.kabupaten_key)+'</b><span>'+periodNote+' · Urut berdasarkan Revenue</span></div>';
+ function compactMetric(previous,current,change,money){
+  var before=money?rupiahRevenue(previous):count(previous),after=money?rupiahRevenue(current):count(current);
+  return '<span class="arch-kec-current">'+after+'</span><span class="arch-kec-small">'+before+' → '+after+' &nbsp;·&nbsp; '+archMove(change,false)+'</span>';
+ }
+ h+='<div class="arch-kec-scroll"><table class="arch-kec-table"><colgroup><col style="width:29%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:29%"></colgroup><thead><tr><th>Kecamatan</th><th>IO</th><th>RE</th><th>PS</th><th>Revenue</th></tr></thead><tbody>';
+ rows.forEach(function(r){
+  var snapP=encodeURIComponent(archKecKey(parent)),snapK=encodeURIComponent(r.kecamatan_key);
+  h+='<tr'+(r.kecamatan_key==='UNMAPPED'?' class="arch-kec-unmapped"':'')+'>'+
+   '<td><button type="button" class="arch-snap-link" onclick="toggleKecamatanSnapshot(\''+snapP+'\',\''+snapK+'\')">'+landingEsc(r.kecamatan_key)+' <span aria-hidden="true">↗</span></button></td>'+
+   '<td>'+compactMetric(r.prev_IO,r.curr_IO,r.growth_IO,false)+'</td>'+
+   '<td>'+compactMetric(r.prev_RE,r.curr_RE,r.growth_RE,false)+'</td>'+
+   '<td>'+compactMetric(r.prev_PS,r.curr_PS,r.growth_PS,false)+'</td>'+
+   '<td>'+compactMetric(r.prev_revenue,r.curr_revenue,r.growth_revenue,true)+'</td></tr>';
+ });
  h+='</tbody></table></div>';
  // V5: Snapshot is shown in document.body modal, outside the scrolling table.
  var hasDiff=diffNames.some(function(x){return Math.abs(totals[x[1]]-(Number(parent[x[1]])||0))>0.01;})||previousDifferences.some(function(x){return Math.abs(x)>0.01;});
  h+='<div class="arch-kec-audit">'+(hasDiff?'<b style="color:#b91c1c">PERINGATAN: rekonsiliasi berbeda! </b>Σ Kecamatan + Unmapped minus Kabupaten (M): '+differences.map(landingEsc).join(' • '):'✓ Rekonsiliasi: total Kecamatan + Unmapped = Kabupaten pada kedua periode.')+' <span>UNMAPPED = transaksi Kabupaten yang tidak memiliki Kecamatan valid atau polygon berbeda Kabupaten/Branch.</span></div>';
- return h;
+ return h+'</div>';
 }
 function renderArchetypeTable(){
  var rows=filterArchetypeRows(),sortKey=document.getElementById('archSort').value,branchRank={DENPASAR:0,FLORES:1,KUPANG:2,MATARAM:3};rows.sort(function(a,b){var ar=branchRank[a.branch_key]===undefined?99:branchRank[a.branch_key],br=branchRank[b.branch_key]===undefined?99:branchRank[b.branch_key];return ar-br||((+b[sortKey]||0)-(+a[sortKey]||0));});updateArchetypeKPI(rows);var h='';
