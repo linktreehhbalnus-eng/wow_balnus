@@ -529,7 +529,7 @@ body.arch-snapshot-open{overflow:hidden!important}
     <p style="margin:4px 0 10px;color:#555;font-size:12px;">IO–RE–PS per kota/kabupaten berdasarkan archetype.</p>
     <div class="arch-controls">
       <div><div>REPORT PERIODE</div><input id="archReportDate" type="date"></div>
-      <div><div>Period</div><select id="archPeriod"><option value="FM" selected>FM vs FM / MoM</option><option value="WoW">WoW</option><option value="YOY">YoY</option><option value="YTD">YTD</option></select></div>
+      <div><div>Period</div><select id="archPeriod"><option value="FM" selected>FM vs FM</option><option value="WoW">WoW</option><option value="YOY">YoY</option><option value="YTD">YTD</option></select></div>
       <div><div>Branch</div><select id="archBranch"><option value="ALL BRANCH">ALL BRANCH</option></select></div>
       <div><div>Archetype</div><select id="archType"><option value="ALL ARCHETYPE">ALL ARCHETYPE</option></select></div>
       <div><div>Channel</div><select id="archChannel"><option value="ALL CHANNEL">ALL CHANNEL</option></select></div>
@@ -546,7 +546,7 @@ body.arch-snapshot-open{overflow:hidden!important}
     </div>
     <div class="arch-table-wrap">
       <table class="arch-table">
-        <thead><tr><th>Branch</th><th>Archetype</th><th>City</th><th>IO M-1</th><th>IO M</th><th>IO MoM</th><th>RE M-1</th><th>RE M</th><th>RE MoM</th><th>PS M-1</th><th>PS M</th><th>PS MoM</th><th>Rev NS M-1</th><th>Rev NS M</th><th>Rev NS MoM</th><th>PS to RE</th><th>PS ≤20 Mbps</th><th>Target ≤20</th><th>Ach ≤20</th><th>PS &gt;20 Mbps</th><th>Target &gt;20</th><th>Ach &gt;20</th><th>Target PS</th><th>Ach PS</th><th>Contribution ≤20 Mbps</th><th>Contribution &gt;20 Mbps</th></tr></thead>
+        <thead><tr><th>Branch</th><th>Archetype</th><th>City</th><th>IO M-1</th><th>IO M</th><th>IO Growth</th><th>RE M-1</th><th>RE M</th><th>RE Growth</th><th>PS M-1</th><th>PS M</th><th>PS Growth</th><th>Rev NS M-1</th><th>Rev NS M</th><th>Revenue Growth</th><th>PS to RE</th><th>PS ≤20 Mbps</th><th>Target ≤20</th><th>Ach ≤20</th><th>PS &gt;20 Mbps</th><th>Target &gt;20</th><th>Ach &gt;20</th><th>Target PS</th><th>Ach PS</th><th>Contribution ≤20 Mbps</th><th>Contribution &gt;20 Mbps</th></tr></thead>
         <tbody id="archTableBody"></tbody>
       </table>
     </div>
@@ -658,6 +658,7 @@ body.arch-snapshot-open{overflow:hidden!important}
 </div>
 
 <div id="kpiDefinitionModal" class="kpi-modal" onclick="if(event.target===this)closeKpiDefinition()"><div class="kpi-modal-card"><button class="kpi-modal-close" onclick="closeKpiDefinition()">✕ Close</button><h2>INARA KPI Definition</h2><div class="kpi-def-row"><b>Avg Daily MTD</b>Total transaksi tanggal 1 sampai tanggal update dibagi jumlah hari berjalan.</div><div class="kpi-def-row"><b>DoD</b>Hari update dibanding hari kalender sebelumnya.</div><div class="kpi-def-row"><b>WoW</b>Senin sampai hari update minggu berjalan dibanding Senin sampai weekday yang sama minggu sebelumnya.</div><div class="kpi-def-row"><b>MoM</b>Tanggal 1 sampai tanggal update dibanding tanggal 1 sampai tanggal yang sama bulan sebelumnya.</div><div class="kpi-def-row"><b>Perubahan Rasio</b>Ditampilkan dalam percentage point (ppt).</div></div></div>
+
 
 
 
@@ -1501,8 +1502,10 @@ function filterArchetypeRows(){
  return Object.keys(groups).map(function(k){var r=groups[k],t=archTarget(r.kabupaten_key,w.comparison==='FM'?w.cs.getMonth()+1:report.getMonth()+1);['IO','RE','PS'].forEach(function(m){r['growth_'+m]=sfGrowth(r['curr_'+m],r['prev_'+m]);});r.growth_revenue=sfGrowth(r.curr_revenue,r.prev_revenue);r.ps_re=r.curr_RE?r.curr_PS/r.curr_RE*100:0;r.prev_ps_re=r.prev_RE?r.prev_PS/r.prev_RE*100:0;r.pct_le20=r.curr_PS?r.ps_le20/r.curr_PS*100:0;r.pct_gt20=r.curr_PS?r.ps_gt20/r.curr_PS*100:0;r.target_ps=t.target_ps;r.target_ps_le20=t.target_ps_le20;r.target_ps_gt20=t.target_ps_gt20;r.achievement_ps=r.target_ps?r.curr_PS/r.target_ps*100:null;r.achievement_ps_le20=r.target_ps_le20?r.ps_le20/r.target_ps_le20*100:null;r.achievement_ps_gt20=r.target_ps_gt20?r.ps_gt20/r.target_ps_gt20*100:null;return r;});
 }
 function archMove(v,isPpt){
- v=parseFloat(v||0);var cls=v<0?'arch-neg':'arch-pos';var sign=v>0?'+':'';
- return '<span class="'+cls+'">'+sign+v.toFixed(1)+(isPpt?' ppt':'%')+' MoM</span>';
+ v=Number(v)||0;
+ var cls=v<0?'arch-neg':'arch-pos';
+ var sign=v>0?'+':'';
+ return '<span class="'+cls+'">'+sign+v.toFixed(1)+(isPpt?' pp':'%')+'</span>';
 }
 function updateArchetypeKPI(rows){
  var io=0,re=0,ps=0,rev=0,prevIo=0,prevRe=0,prevPs=0,prevRev=0,low=0,high=0,prevLow=0,prevHigh=0;
@@ -1593,7 +1596,7 @@ function archKecamatanSubtable(parent){
  var previousDifferences=[['IO','prev_IO'],['RE','prev_RE'],['PS','prev_PS'],['Revenue','prev_revenue']].map(function(x){return totals[x[1]]-(Number(parent[x[1]])||0);});
  var window=archWindow(landingDate(document.getElementById('archReportDate').value||archetypeData.max_date),document.getElementById('archPeriod').value);
  var isFM=window.comparison==='FM';
- var label=archPeriodLabel();
+ var label=(document.getElementById('archPeriod') ? ({'FM':'FM','WoW':'WoW','YOY':'YoY','YTD':'YTD'}[document.getElementById('archPeriod').value] || 'FM') : 'FM');
  var periodNote=isFM?
   ('FM '+landingIso(window.ps).slice(0,7)+' → FM '+landingIso(window.cs).slice(0,7)):
   (label+' · '+landingIso(window.ps)+' s.d. '+landingIso(window.pe)+' → '+landingIso(window.cs)+' s.d. '+landingIso(window.ce));

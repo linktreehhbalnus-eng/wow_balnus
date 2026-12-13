@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sha256": {
-    "index.html": "31b39733098711eab680423203134b6385c01e8cababcfcd0c045f257e7443eb",
+    "index.html": "3c6f6b2281ccfd451a660c9a09002a533eac22057f7cd72a9e8fbca1287efd95",
     "kecamatan_snapshot.html": "f268f9618299c97510e2f6d66b1c42659b6b9da9a7c57c5bf9e666f989672bbe",
     "inara_assets/kecamatan_odp_detail.json": "a7a978c7c4faae3c973d97aeb733fe4e7b1894321482170678aa52c508133773",
     "inara_assets/kecamatan_odp_audit.json": "b179d97f9e02abee329ff8a6fc423f641da5944211c77786bde5352d38f797ad",
