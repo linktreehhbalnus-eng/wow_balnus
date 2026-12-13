@@ -125,6 +125,30 @@ label{display:block;margin:4px 0}
 .arch-kec-unmapped td{background:#fff7e6!important;font-weight:700;color:#92400e!important}.arch-kec-audit{font-size:10px;line-height:1.5;color:#586a7d;padding-top:8px;white-space:normal}
 
 
+/* V9: polished 6-column Kecamatan analysis, no horizontal subtable */
+.arch-table .arch-kec-expand-row>td{padding:14px 16px!important;background:#f4f7fb!important}
+.arch-kec-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;font-size:14px;font-weight:700;color:#182f51;line-height:1.5}
+.arch-kec-heading span{font-size:11px;font-weight:500;color:#64748b;text-align:right}
+.arch-kec-scroll{overflow-x:visible!important;width:100%;border:1px solid #dfe5ed;border-radius:10px;background:#fff}
+.arch-kec-table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse;font-size:12px!important;white-space:normal!important}
+.arch-kec-table th{background:#233c61;color:#fff;text-align:center;padding:12px 10px;border:0;border-bottom:1px solid #dfe5ed;font-weight:700;font-size:12px;line-height:1.2}
+.arch-kec-table th small{display:block;font-weight:400;opacity:.75;font-size:10px;margin-top:4px}
+.arch-kec-table th:first-child,.arch-kec-table td:first-child{text-align:left;min-width:0!important}
+.arch-kec-table td{padding:10px 10px;border:0;border-bottom:1px solid #e5eaf1;text-align:center;vertical-align:middle;line-height:1.35;font-size:12px}
+.arch-kec-table tr:nth-child(even) td{background:#f8fafc}
+.arch-kec-table tbody tr:last-child td{border-bottom:0}
+.arch-kec-value{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.arch-kec-value span{color:#64748b}.arch-kec-value em{font-style:normal;color:#9ca3af}.arch-kec-value strong{font-weight:800;color:#182f51}
+.arch-kec-change{margin-top:3px;font-size:11px;font-weight:700;white-space:nowrap}
+.arch-snap-link{font-weight:700;font-size:12px;white-space:normal;text-align:left;line-height:1.35}
+.arch-kec-audit{margin-top:8px;padding:9px 11px;background:#eaf0f8;border-radius:7px;font-size:10px;line-height:1.5}
+@media(max-width:850px){.arch-kec-table{font-size:11px!important}.arch-kec-table td{padding:8px 5px;font-size:11px}.arch-kec-value{font-size:11px;gap:3px}.arch-kec-change{font-size:10px}.arch-kec-heading{display:block}.arch-kec-heading span{display:block;text-align:left}}
+
+
+
+/* V13: typography and KPI rhythm. Preserve all data-calculation styles. */
+.arch-kec-panel .arch-kec-audit{display:inline-block!important;margin-top:9px!important;padding:8px 11px!important;background:#f0f5fa!important;border:1px solid #dce5f0!important;border-radius:7px!important;color:#41556e!important;font-size:11px!important;font-weight:500!important}
+
 /* V10: Kecamatan summary: compact, readable, no full-width empty columns */
 .arch-table .arch-kec-expand-row>td{background:#f5f7fb!important;padding:12px 14px!important;text-align:left!important}
 .arch-kec-panel{max-width:840px;width:100%;margin:0;padding:0;color:#172c49}
@@ -145,7 +169,8 @@ label{display:block;margin:4px 0}
 .arch-kec-panel .arch-kec-current{font-weight:800;font-size:13px;letter-spacing:-.15px;color:#142a4a;font-variant-numeric:tabular-nums}
 .arch-kec-panel .arch-kec-audit{max-width:840px;font-size:10px!important;margin:7px 0 0!important;padding:7px 9px!important;line-height:1.45!important}
 @media(max-width:700px){.arch-kec-panel .arch-kec-heading{display:block}.arch-kec-panel .arch-kec-heading span{display:block;text-align:left;margin-top:2px}.arch-kec-panel .arch-kec-table{min-width:600px!important}}
-\n.arch-neg{color:#c00000;font-weight:bold}.arch-pos{color:#006100;font-weight:bold}
+
+.arch-neg{color:#c00000;font-weight:bold}.arch-pos{color:#006100;font-weight:bold}
 .squad-page{position:absolute;inset:0;background:#eef1f5;display:none;overflow:auto;padding:16px;box-sizing:border-box}
 .squad-shell{max-width:1500px;margin:0 auto}
 .squad-head{background:linear-gradient(110deg,#101820,#24364b);color:white;border-radius:20px;padding:18px 22px;box-shadow:0 10px 28px rgba(16,24,32,.22)}
@@ -662,9 +687,6 @@ body.arch-snapshot-open{overflow:hidden!important}
 
 
 
-
-
-
 <!-- INARA_WEEKLY_WEB_START -->
 <style>
 .inara-wk-actions{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:5px;margin-top:8px;border-top:1px solid #edf0f4;padding-top:8px;align-items:stretch}
@@ -734,10 +756,10 @@ function loadKecamatanBranch(branch,force){
  if(force){delete kecBranchAssets[branch];delete kecBranchPromises[branch];delete kecBranchErrors[branch];}
  if(kecBranchAssets[branch])return Promise.resolve(kecBranchAssets[branch]);
  if(kecBranchPromises[branch])return kecBranchPromises[branch];
- var url='inara_assets/archetype_kecamatan_'+branch.toLowerCase()+'.json';
+ var url='inara_assets/archetype_kecamatan_'+branch.toLowerCase()+'.json?v=20261213v9';
  var controller=typeof AbortController==='function'?new AbortController():null;
  var timeout=controller?setTimeout(function(){controller.abort();},25000):null;
- var options=controller?{signal:controller.signal,cache:'default'}:{cache:'default'};
+ var options=controller?{signal:controller.signal,cache:'no-cache'}:{cache:'no-cache'};
  kecBranchPromises[branch]=fetch(url,options).then(function(r){
   if(!r.ok)throw Error('HTTP '+r.status+' ketika mengambil '+url);
   return r.json();
@@ -1485,6 +1507,9 @@ function archWindow(report,period){
  if(period==='WoW')return {cs:p.wowStart,ce:p.wowEnd,ps:p.wow1Start,pe:p.wow1End,comparison:'WoW'};
  if(period==='YOY')return {cs:p.mtdStart,ce:p.mtdEnd,ps:p.pyStart,pe:p.pyEnd,comparison:'YOY'};
  if(period==='YTD')return {cs:p.ytdStart,ce:p.mtdEnd,ps:p.ytd1Start,pe:p.ytd1End,comparison:'YTD'};
+ // MoM berjalan: 1 s.d. tanggal laporan dibanding tanggal sama bulan sebelumnya.
+ // Saat closing akhir bulan, bandingkan kedua bulan penuh apa adanya.
+ // Gunakan landingPeriods agar sama persis dengan engine MTD lainnya.
  return {cs:p.mtdStart,ce:p.mtdEnd,ps:p.mtd1Start,pe:p.mtd1End,comparison:'MTD'};
 }
 function archTarget(city,month){var found=null;(archetypeData.targets||[]).forEach(function(t){if(t.kabupaten_key===city&&+t.month===month)found=t;});return found||{};}
@@ -1493,17 +1518,23 @@ function filterArchetypeRows(){
  (archetypeData.daily||[]).forEach(function(d){if(br!=='ALL BRANCH'&&d.branch_key!==br)return;if(ar!=='ALL ARCHETYPE'&&d.archetype!==ar)return;if(d.filter_channel!==ch)return;var inCurr=d.date>=landingIso(w.cs)&&d.date<=landingIso(w.ce),inPrev=d.date>=landingIso(w.ps)&&d.date<=landingIso(w.pe);if(!inCurr&&!inPrev)return;var key=[d.branch_key,d.archetype,d.kabupaten_key].join('|'),r=groups[key]||(groups[key]={branch_key:d.branch_key,archetype:d.archetype,kabupaten_key:d.kabupaten_key,curr_IO:0,prev_IO:0,curr_RE:0,prev_RE:0,curr_PS:0,prev_PS:0,curr_revenue:0,prev_revenue:0,ps_le20:0,prev_ps_le20:0,ps_gt20:0,prev_ps_gt20:0});var side=inCurr?'curr_':'prev_';r[side+d.metric]+=+d.actual||0;if(d.metric==='PS'){if(inCurr){r.curr_revenue+=+d.revenue||0;r.ps_le20+=+d.ps_le20||0;r.ps_gt20+=+d.ps_gt20||0;}else{r.prev_revenue+=+d.revenue||0;r.prev_ps_le20+=+d.ps_le20||0;r.prev_ps_gt20+=+d.ps_gt20||0;}}});
  return Object.keys(groups).map(function(k){var r=groups[k],t=archTarget(r.kabupaten_key,w.cs.getMonth()+1);['IO','RE','PS'].forEach(function(m){r['growth_'+m]=sfGrowth(r['curr_'+m],r['prev_'+m]);});r.growth_revenue=sfGrowth(r.curr_revenue,r.prev_revenue);r.ps_re=r.curr_RE?r.curr_PS/r.curr_RE*100:0;r.prev_ps_re=r.prev_RE?r.prev_PS/r.prev_RE*100:0;r.pct_le20=r.curr_PS?r.ps_le20/r.curr_PS*100:0;r.pct_gt20=r.curr_PS?r.ps_gt20/r.curr_PS*100:0;r.target_ps=t.target_ps;r.target_ps_le20=t.target_ps_le20;r.target_ps_gt20=t.target_ps_gt20;r.achievement_ps=r.target_ps?r.curr_PS/r.target_ps*100:null;r.achievement_ps_le20=r.target_ps_le20?r.ps_le20/r.target_ps_le20*100:null;r.achievement_ps_gt20=r.target_ps_gt20?r.ps_gt20/r.target_ps_gt20*100:null;return r;});
 }
+function archPeriodLabel(){
+ var el=document.getElementById('archPeriod');
+ var p=el?el.value:'FM';
+ return p==='WoW'?'WoW':p==='YOY'?'YoY':p==='YTD'?'YTD':'MoM';
+}
 function archMove(v,isPpt){
  v=Number(v)||0;
  var cls=v<0?'arch-neg':'arch-pos';
  var sign=v>0?'+':'';
+ // Growth values inherit the selected Period filter; do not add MoM/WoW/YoY/YTD text.
  return '<span class="'+cls+'">'+sign+v.toFixed(1)+(isPpt?' pp':'%')+'</span>';
 }
 function updateArchetypeKPI(rows){
  var io=0,re=0,ps=0,rev=0,prevIo=0,prevRe=0,prevPs=0,prevRev=0,low=0,high=0,prevLow=0,prevHigh=0;
  rows.forEach(function(r){io+=+r.curr_IO||0;re+=+r.curr_RE||0;ps+=+r.curr_PS||0;rev+=+r.curr_revenue||0;prevIo+=+r.prev_IO||0;prevRe+=+r.prev_RE||0;prevPs+=+r.prev_PS||0;prevRev+=+r.prev_revenue||0;low+=+r.ps_le20||0;high+=+r.ps_gt20||0;prevLow+=+r.prev_ps_le20||0;prevHigh+=+r.prev_ps_gt20||0;});
  var ioMom=sfGrowth(io,prevIo),reMom=sfGrowth(re,prevRe),psMom=sfGrowth(ps,prevPs),revMom=sfGrowth(rev,prevRev),lowMom=sfGrowth(low,prevLow),highMom=sfGrowth(high,prevHigh),psRe=re?ps/re*100:0,prevPsRe=prevRe?prevPs/prevRe*100:0;
- document.getElementById('archKpiIo').textContent=val(io);document.getElementById('archKpiRe').textContent=val(re);document.getElementById('archKpiPs').textContent=val(ps);document.getElementById('archKpiRev').textContent=rupiahRevenue(rev);document.getElementById('archKpiRevPrev').textContent='M-1 '+rupiahRevenue(prevRev);document.getElementById('archKpiPsRe').textContent=pct(psRe);document.getElementById('archKpiLow').textContent=val(low);document.getElementById('archKpiHigh').textContent=val(high);
+ document.getElementById('archKpiIo').textContent=val(io);document.getElementById('archKpiRe').textContent=val(re);document.getElementById('archKpiPs').textContent=val(ps);document.getElementById('archKpiRev').textContent=rupiahRevenue(rev);document.getElementById('archKpiRevPrev').textContent='Pembanding'+' '+rupiahRevenue(prevRev);document.getElementById('archKpiPsRe').textContent=pct(psRe);document.getElementById('archKpiLow').textContent=val(low);document.getElementById('archKpiHigh').textContent=val(high);
  document.getElementById('archKpiIoMom').innerHTML=archMove(ioMom,false);document.getElementById('archKpiReMom').innerHTML=archMove(reMom,false);document.getElementById('archKpiPsMom').innerHTML=archMove(psMom,false);document.getElementById('archKpiRevMom').innerHTML=archMove(revMom,false);document.getElementById('archKpiPsReMom').innerHTML=archMove(psRe-prevPsRe,true);document.getElementById('archKpiLowMom').innerHTML=archMove(lowMom,false);document.getElementById('archKpiHighMom').innerHTML=archMove(highMom,false);
  var uniqueTarget={};rows.forEach(function(r){uniqueTarget[r.kabupaten_key]={ps:r.target_ps,low:r.target_ps_le20,high:r.target_ps_gt20};});function targetTotal(k){var vals=Object.keys(uniqueTarget).map(function(c){return uniqueTarget[c][k];}).filter(function(v){return v!==null&&v!==undefined&&v!=='';});return vals.length?vals.reduce(function(a,b){return a+(+b||0);},0):null;}var tgtPs=targetTotal('ps'),tgtLow=targetTotal('low'),tgtHigh=targetTotal('high');document.getElementById('archKpiPsTarget').textContent='Target '+(tgtPs===null?'–':val(Math.round(tgtPs)))+' • Ach '+(tgtPs?pct(ps/tgtPs*100):'–');document.getElementById('archKpiLowTarget').textContent='Target '+(tgtLow===null?'–':val(Math.round(tgtLow)))+' • Ach '+(tgtLow?pct(low/tgtLow*100):'–');document.getElementById('archKpiHighTarget').textContent='Target '+(tgtHigh===null?'–':val(Math.round(tgtHigh)))+' • Ach '+(tgtHigh?pct(high/tgtHigh*100):'–');
 }
@@ -1530,7 +1561,7 @@ function toggleKecamatanSnapshot(parentEncoded,kecEncoded){
  params.set('current',landingIso(windowInfo.cs)+' / '+landingIso(windowInfo.ce));
  params.set('previous',landingIso(windowInfo.ps)+' / '+landingIso(windowInfo.pe));
  // A few hundred bytes of selected sales KPIs only; no raw transactions in URL.
- var fields=['curr_IO','prev_IO','growth_IO','curr_RE','prev_RE','growth_RE','curr_PS','prev_PS','growth_PS','curr_revenue','prev_revenue','growth_revenue','curr_ps_ge50','curr_agency_ps','ps_re'];
+ var fields=['curr_IO','prev_IO','growth_IO','curr_RE','prev_RE','growth_RE','curr_PS','prev_PS','growth_PS','curr_revenue','prev_revenue','growth_revenue','curr_ps_le20','curr_ps_gt20','curr_ps_speed_unknown','curr_agency_ps','ps_re'];
  var compact={};fields.forEach(function(k){compact[k]=Number(sales[k])||0;});
  params.set('sales',JSON.stringify(compact));
  var link='kecamatan_snapshot.html?'+params.toString();
@@ -1559,13 +1590,15 @@ function archKecamatanRows(parent){
   var previous=d.date>=landingIso(w.ps)&&d.date<=landingIso(w.pe);
   if(!current&&!previous)return;
   var key=d.kecamatan_key;
-  var r=grouped[key]||(grouped[key]={kecamatan_key:key,curr_IO:0,prev_IO:0,curr_RE:0,prev_RE:0,curr_PS:0,prev_PS:0,curr_revenue:0,prev_revenue:0,curr_ps_ge50:0,prev_ps_ge50:0,curr_agency_ps:0,prev_agency_ps:0});
+  var r=grouped[key]||(grouped[key]={kecamatan_key:key,curr_IO:0,prev_IO:0,curr_RE:0,prev_RE:0,curr_PS:0,prev_PS:0,curr_revenue:0,prev_revenue:0,curr_ps_le20:0,prev_ps_le20:0,curr_ps_gt20:0,prev_ps_gt20:0,curr_ps_speed_unknown:0,prev_ps_speed_unknown:0,curr_agency_ps:0,prev_agency_ps:0});
   var side=current?'curr_':'prev_';
   if(['IO','RE','PS'].indexOf(d.metric)<0)return;
   r[side+d.metric]+=Number(d.actual)||0;
   if(d.metric==='PS'){
     r[side+'revenue']+=Number(d.revenue)||0;
-    r[side+'ps_ge50']+=Number(d.ps_ge50)||0;
+    r[side+'ps_le20']+=Number(d.ps_le20)||0;
+    r[side+'ps_gt20']+=Number(d.ps_gt20)||0;
+    r[side+'ps_speed_unknown']+=Number(d.ps_speed_unknown)||0;
     r[side+'agency_ps']+=Number(d.agency_ps)||0;
   }
  });
@@ -1590,6 +1623,7 @@ function archKecamatanSubtable(parent){
  var periodKey=document.getElementById('archPeriod').value;
  var label=({'MTD':'MoM','WoW':'WoW','YOY':'YoY','YTD':'YTD'})[periodKey] || 'MoM';
  var periodNote=label+' · '+landingIso(window.cs)+' s.d. '+landingIso(window.ce)+' vs '+landingIso(window.ps)+' s.d. '+landingIso(window.pe);
+ // The ranking remains based on current-period Revenue, irrespective of selected comparison.
  var h='<div class="arch-kec-panel"><div class="arch-kec-heading"><b>Kecamatan · '+landingEsc(parent.kabupaten_key)+'</b><span>'+periodNote+' · Urut berdasarkan Revenue</span></div>';
  function compactMetric(previous,current,change,money){
   var before=money?rupiahRevenue(previous):count(previous),after=money?rupiahRevenue(current):count(current);
@@ -1608,7 +1642,11 @@ function archKecamatanSubtable(parent){
  h+='</tbody></table></div>';
  // V5: Snapshot is shown in document.body modal, outside the scrolling table.
  var hasDiff=diffNames.some(function(x){return Math.abs(totals[x[1]]-(Number(parent[x[1]])||0))>0.01;})||previousDifferences.some(function(x){return Math.abs(x)>0.01;});
- h+='<div class="arch-kec-audit">'+(hasDiff?'<b style="color:#b91c1c">PERINGATAN: rekonsiliasi berbeda! </b>Σ Kecamatan + Unmapped minus Kabupaten (M): '+differences.map(landingEsc).join(' • '):'✓ Rekonsiliasi: total Kecamatan + Unmapped = Kabupaten pada kedua periode.')+' <span>UNMAPPED = transaksi Kabupaten yang tidak memiliki Kecamatan valid atau polygon berbeda Kabupaten/Branch.</span></div>';
+ var lost=rows.find(function(r){return r.kecamatan_key==='UNMAPPED';});
+ if(hasDiff)console.warn('[INARA Archetype] Rekonsiliasi Kecamatan vs Kabupaten berbeda:',parent.kabupaten_key,differences.join(' | '));
+ if(lost && (lost.curr_IO || lost.curr_RE || lost.curr_PS)){
+  h+='<div class="arch-kec-audit">Unmapped bulan berjalan: <b>IO '+count(lost.curr_IO)+' &nbsp;·&nbsp; RE '+count(lost.curr_RE)+' &nbsp;·&nbsp; PS '+count(lost.curr_PS)+'</b></div>';
+ }
  return h+'</div>';
 }
 function renderArchetypeTable(){

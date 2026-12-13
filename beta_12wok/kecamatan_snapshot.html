@@ -8,8 +8,8 @@
 .sheet{max-width:1270px;margin:22px auto 26px;padding:28px 32px 22px;background:#fff;border-radius:16px;box-shadow:0 15px 50px #142d4d18}
 .eyebrow{letter-spacing:.11em;color:#b82037;font-size:11px;font-weight:800}.heading{display:flex;justify-content:space-between;align-items:start;gap:20px;padding-bottom:19px;border-bottom:2px solid #c82540}.heading h1{margin:7px 0 6px;font-size:29px;line-height:1.1;letter-spacing:-.035em}.heading .sub{font-size:13px;color:#54677f;line-height:1.6}.stamp{text-align:right;font-size:11px;line-height:1.7;color:#52657e}.stamp b{font-size:14px;color:#132e50}.status{padding:10px 13px;border:1px solid #ebd9a0;background:#fff9e8;color:#664d09;border-radius:8px;margin:18px 0;font-size:12px;display:none}
 .section{margin-top:18px}.section-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce5f1;margin-bottom:10px;padding:0 0 9px}.section-head h2{margin:0;font-size:13px;letter-spacing:.055em;color:#17345a}.section-head span{font-size:11px;color:#74839b}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi{border:1px solid #dce5f0;background:#fafcff;border-radius:10px;padding:13px 14px;min-width:0;min-height:90px}.kpi .name{font-size:11px;color:#586d87;font-weight:700}.kpi .value{font-size:25px;line-height:1.18;letter-spacing:-.03em;color:#132e51;font-weight:800;margin:8px 0 4px;white-space:nowrap}.kpi .meta{font-size:11px;color:#73849b;font-weight:600}.kpi .meta.up{color:#14794e}.kpi .meta.down{color:#bf3347}.kpis.six .kpi{padding:12px;min-height:80px}.kpis.six .kpi .value{font-size:23px}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;background:#f2f6fc;border-radius:9px;overflow:hidden}.strip .item{padding:12px 14px;border-right:1px solid #d8e3f0}.strip .item:last-child{border-right:0}.strip span{display:block;color:#5b718d;font-size:11px;margin-bottom:5px}.strip strong{font-size:16px;color:#173e74}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}.kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi{border:1px solid #dce5f0;background:#fafcff;border-radius:10px;padding:15px 17px;min-width:0;min-height:108px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.kpi .name{font-size:11px;color:#586d87;font-weight:700}.kpi .value{font-size:clamp(22px,2.3vw,28px);line-height:1.2;letter-spacing:-.03em;color:#132e51;font-weight:800;margin:8px 0 5px;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.kpi .meta{font-size:11px;color:#73849b;font-weight:600;margin-top:auto}.kpi .meta.up{color:#14794e}.kpi .meta.down{color:#bf3347}.kpis.six .kpi{padding:12px;min-height:80px}.kpis.six .kpi .value{font-size:23px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;background:#f2f6fc;border-radius:9px;overflow:hidden}.strip .item{padding:12px 14px;border-right:1px solid #d8e3f0}.strip .item:last-child{border-right:0}.strip span{display:block;color:#5b718d;font-size:11px;margin-bottom:5px}.strip strong{font-size:16px;color:#173e74}
 .bottom{display:grid;grid-template-columns:1.04fr .96fr;gap:16px}.bottom .section{min-width:0}.bottom .kpis{grid-template-columns:repeat(2,1fr)}.bottom .kpi{min-height:85px}.bar-header{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin:12px 0 7px}.bar{height:12px;background:#dce5ee;border-radius:10px;overflow:hidden}.bar div{height:100%;width:0;background:#13996d;border-radius:10px}.priorities{display:grid;gap:8px}.priority{border:1px solid #dce5f0;border-radius:9px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:#fafcff;gap:8px}.priority strong{font-size:20px}.priority span{font-size:12px;font-weight:700}.priority small{display:block;font-size:11px;color:#72849a;margin-top:5px}.footer{margin-top:19px;padding-top:12px;border-top:1px solid #e2e8f1;color:#718096;font-size:10px;line-height:1.55;display:flex;justify-content:space-between;gap:16px}
 @media(max-width:900px){.sheet{margin:12px;padding:18px}.kpis.six{grid-template-columns:repeat(3,1fr)}.bottom{grid-template-columns:1fr}.heading h1{font-size:23px}.toolbar{height:auto;min-height:58px;padding:10px 15px;flex-wrap:wrap}}@media(max-width:600px){.toolbar{display:block}.actions{margin-top:10px;flex-wrap:wrap}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.six{grid-template-columns:repeat(2,1fr)}.strip{grid-template-columns:repeat(2,1fr)}.heading{display:block}.stamp{text-align:left;margin-top:10px}.footer{display:block}}
 @media print{body{background:#fff}.toolbar{display:none}.sheet{box-shadow:none;margin:0;max-width:none;padding:16px}.section{break-inside:avoid}}
@@ -22,7 +22,7 @@
  <section class="section"><div class="section-head"><h2>01 &nbsp; SALES PERFORMANCE</h2><span>Perbandingan sesuai filter Archetype</span></div><div class="kpis" id="sales"></div><div class="strip" id="conversions"></div></section>
  <section class="section"><div class="section-head"><h2>02 &nbsp; NETWORK & ODP</h2><span>Snapshot ODP terbaru · ODP unik</span></div><div class="kpis six" id="network"></div><div id="occupancy" style="font-size:11px;color:#65788f;margin:10px 1px 0"></div></section>
  <div class="bottom"><section class="section"><div class="section-head"><h2>03 &nbsp; FIELD EXECUTION</h2><span>DJP & Sales Force</span></div><div class="kpis" id="field"></div><div class="bar-header"><span>DJP Coverage · ODP dikunjungi</span><span id="coverage">—</span></div><div class="bar"><div id="coverageBar"></div></div></section><section class="section"><div class="section-head"><h2>04 &nbsp; PRIORITAS AKSI</h2><span>ODP belum dikunjungi</span></div><div class="priorities" id="priority"></div></section></div>
- <div class="footer"><div>Sales: WOW IO/RE/PS · Network: odp_ihld.csv · DJP: SELA APPROVED/CHECKOUT. ODP = distinct odp_name. Pencocokan DJP exact ODP name. Data jaringan adalah snapshot, bukan historis FM.</div><div>INARA • HOUSEHOLD BALINUSRA</div></div>
+ 
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
@@ -30,7 +30,7 @@
 const p=new URLSearchParams(location.search), $=id=>document.getElementById(id), nf=new Intl.NumberFormat('id-ID');
 const txt=(id,v)=>$(id).textContent=v;
 const num=x=>Number(x)||0, fmt=x=>nf.format(Math.round(num(x))), pct=x=>num(x).toFixed(1).replace('.',',')+'%', rp=x=>{let v=num(x);return 'Rp '+(Math.abs(v)>=1e9?(v/1e9).toFixed(2)+' M':Math.abs(v)>=1e6?(v/1e6).toFixed(1)+' jt':nf.format(Math.round(v)));};
-const salesFields=['curr_IO','prev_IO','growth_IO','curr_RE','prev_RE','growth_RE','curr_PS','prev_PS','growth_PS','curr_revenue','prev_revenue','growth_revenue','curr_ps_ge50','curr_agency_ps','ps_re'];
+const salesFields=['curr_IO','prev_IO','growth_IO','curr_RE','prev_RE','growth_RE','curr_PS','prev_PS','growth_PS','curr_revenue','prev_revenue','growth_revenue','curr_ps_le20','curr_ps_gt20','curr_ps_speed_unknown','curr_agency_ps','ps_re'];
 let sale={},odps=null,detailCache=null;
 try{sale=JSON.parse(p.get('sales')||'{}');}catch(e){sale={};}
 let branch=p.get('branch')||'',kab=p.get('kabupaten')||'',kec=p.get('kecamatan')||'';
@@ -38,7 +38,7 @@ function card(label,value,meta,trend){const d=document.createElement('div');d.cl
 function cards(id,items){const c=$(id);c.replaceChildren();items.forEach(x=>c.append(card(...x)));}
 function stripItem(label,val){const e=document.createElement('div');e.className='item';const a=document.createElement('span');a.textContent=label;const b=document.createElement('strong');b.textContent=val;e.append(a,b);return e;}
 function priority(label,desc,value){const d=document.createElement('div');d.className='priority';const t=document.createElement('div');const a=document.createElement('span');a.textContent=label;const b=document.createElement('small');b.textContent=desc;t.append(a,b);const v=document.createElement('strong');v.textContent=fmt(value);d.append(t,v);return d;}
-function growth(x){const n=num(x);return (n>0?'+':'')+pct(n)+' MoM';}
+function growth(x){const n=num(x);return (n>0?'+':'')+pct(n);}
 function error(s){$('status').style.display='block';txt('status',s);}
 function drawSales(){
  cards('sales',[
@@ -46,7 +46,8 @@ function drawSales(){
  ['PS',fmt(sale.curr_PS),growth(sale.growth_PS),num(sale.growth_PS)],['Revenue New Sales',rp(sale.curr_revenue),growth(sale.growth_revenue),num(sale.growth_revenue)] ]);
  let ps=num(sale.curr_PS);$('conversions').replaceChildren(
  stripItem('IO → RE',pct(sale.curr_IO?num(sale.curr_RE)/num(sale.curr_IO)*100:0)),stripItem('RE → PS',pct(sale.ps_re)),
- stripItem('PS ≥50 Mbps',pct(ps?num(sale.curr_ps_ge50)/ps*100:0)+' · '+fmt(sale.curr_ps_ge50)),stripItem('Agency PS',pct(ps?num(sale.curr_agency_ps)/ps*100:0)+' · '+fmt(sale.curr_agency_ps)) );
+ stripItem('PS ≤20 Mbps',fmt(sale.curr_ps_le20)+' ('+pct(ps?num(sale.curr_ps_le20)/ps*100:0)+')'),
+ stripItem('PS >20 Mbps',fmt(sale.curr_ps_gt20)+' ('+pct(ps?num(sale.curr_ps_gt20)/ps*100:0)+')') );
 }
 function drawOdp(){
  const x=odps,mode=$('djpMode').value,s=mode==='mtd'?'mtd':'fm1';
