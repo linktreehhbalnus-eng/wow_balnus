@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "sha256": {
-    "index.html": "0f0b531d97bb58a842d3b766ae7d7b48b6ca55aab44e51f288d03bbaa7276da4",
+    "index.html": "a7cc5f3abf9e96ac90a1b4117dfab54bd37eb2b70077eb5cafe4d093b5f6a0b1",
     "kecamatan_snapshot.html": "43a419cabba411de8ee836e25226f7168b8ccd9162b6e11a570a1413825629eb",
     "inara_assets/kecamatan_odp_detail.json": "a7cca83cb56e5cd469149cd102a0f2dd34f6b512c279c15b91c6c30770276aaa",
     "inara_assets/kecamatan_odp_audit.json": "ceddbcf41aae6f981bdd49e9e443b56453ae8846ce8e6fe3fe4ed2b7d95581e1",
-    "inara_assets/archetype_kecamatan_denpasar.json": "b59c01c974c168c6e07dbcb5891e24cd91e5a129a3aa239fa1809c8b560536b9",
-    "inara_assets/archetype_kecamatan_flores.json": "82d6450d7dc94bc7f8c3c6b7c4d849de477ff1e8f9cb5d34ab77d25acb84e0c4",
-    "inara_assets/archetype_kecamatan_kupang.json": "d17aa3c1831afe9ba41573c51eaf650f4f3ebe014586cb50079200a98694062d",
-    "inara_assets/archetype_kecamatan_mataram.json": "3bf0ad83db9e19e66ad4a1b32b9b4dbda9af40a11b088127f419152e7082a813",
+    "inara_assets/archetype_kecamatan_denpasar.json": "a8d9118acdbddacd698eb03e3c86983546990baf2705a6673be7c984c251102c",
+    "inara_assets/archetype_kecamatan_flores.json": "68763cbba7c64895d6478488ee15091b3071ced29704d35a4f57d0660257e331",
+    "inara_assets/archetype_kecamatan_kupang.json": "f9aaa4df6c1ad49acfc6d6ae0e56e4e855790a1d35a40c3380c40eba3acfa165",
+    "inara_assets/archetype_kecamatan_mataram.json": "adff43b1e7304ebfeacef65e7e73463388b38381b9ca09ed9d88cc1bacc82748",
     "inara_assets/kecamatan_odp_summary.json": "fe1a155986496a56a925e62d82fa0c293e23d61cf97b5c4788963be563196485",
-    "inara_assets/metrics_branch.json": "e81a99408878a6b6ddb16982e4f658f5440f938435abb7a5c05b27ea263a3cfc",
-    "inara_assets/metrics_wok.json": "00d8bea0c20217112bd5abe66177ff724363d2c2e78b65146054674cea996a30",
-    "inara_assets/metrics_kabupaten.json": "5b6d6d57ebea8956bb33385c3052640eabcbaf481bed922c433326a6abcb4c2e",
-    "inara_assets/metrics_kecamatan.json": "4c9d60e55665e3c5d0df01a757557d0d4b002c3754a43779a3a0bb1d01676219"
+    "inara_assets/metrics_branch.json": "de0ebf7b110f6b0cd76f4aed506c41f409d65a17609ca359f55b39386b83dd6f",
+    "inara_assets/metrics_wok.json": "82f96c65c93dc7f387dee2d8a91a98f5ebecdc9313c77796a4b7ecfe3e7258a6",
+    "inara_assets/metrics_kabupaten.json": "313bfa3bfb7b5266a22e623f7d0cb1ee7c26a3bf55e5a876e3e95ed8fcb0302e",
+    "inara_assets/metrics_kecamatan.json": "4a4bf7e492d3e22a9968041bbdcdf2a9d5c5e07dabf1cbaccd42b01a77a798ae"
   }
 }
