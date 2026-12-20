@@ -342,6 +342,23 @@ body.arch-snapshot-open{overflow:hidden!important}
 .arch-snap-capture{padding:3px;background:white}
 .arch-snap-lower{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:stretch}.arch-snap-lower>.arch-snap-section{margin:5px 0}.arch-snap-lower .arch-snap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.arch-snap-lower .arch-snap-priority{grid-template-columns:1fr;gap:5px}.arch-snap-lower .arch-snap-priority div{padding:6px 10px;font-size:10px}.arch-snap-lower .arch-snap-priority b{font-size:18px;display:inline-block;margin:0 8px}@media(max-width:900px){.arch-snap-panel{min-width:780px}.arch-snap-grid.six{grid-template-columns:repeat(3,1fr)}}
 
+
+/* EZNET WIDTH FIX V4: scoped to EZnet only; other INARA tables untouched. */
+#landingMetricSections .eznet-performance-section{min-width:0;max-width:100%}
+#landingMetricSections .eznet-table-wrap{display:block;max-width:100%;width:100%;overflow-x:auto;overflow-y:auto;scrollbar-gutter:stable;}
+#landingMetricSections .eznet-performance-table{table-layout:fixed;font-size:10.5px;border-collapse:separate;border-spacing:0;}
+#landingMetricSections .eznet-performance-table th,
+#landingMetricSections .eznet-performance-table td{box-sizing:border-box;overflow:hidden;text-overflow:clip;padding:7px 5px;line-height:1.3;vertical-align:middle;}
+#landingMetricSections .eznet-performance-table th{font-size:9.5px;white-space:normal;overflow-wrap:break-word;text-align:center;}
+#landingMetricSections .eznet-performance-table th:nth-child(1),
+#landingMetricSections .eznet-performance-table td:nth-child(1){width:72px!important;min-width:72px!important;max-width:72px!important;}
+#landingMetricSections .eznet-performance-table th:nth-child(2),
+#landingMetricSections .eznet-performance-table td:nth-child(2){width:175px!important;min-width:175px!important;max-width:175px!important;}
+#landingMetricSections .eznet-performance-table .freeze-area{left:72px!important;}
+#landingMetricSections .eznet-performance-table td:not(:nth-child(-n+2)){text-align:center;font-variant-numeric:tabular-nums;}
+#landingMetricSections .eznet-performance-table .freeze-area{text-align:left!important;white-space:nowrap;text-overflow:ellipsis;}
+#landingMetricSections .eznet-scroll-hint{font-size:10px;color:#64748b;white-space:nowrap}
+@media(max-width:760px){#landingMetricSections .eznet-scroll-hint{font-size:9px;white-space:normal;text-align:right;max-width:125px;}}
 </style>
 </head>
 <body>
@@ -993,7 +1010,11 @@ function eznetBuildTable(metric,p){
   }
   return html+'</tr>';
  }).join('');
- return '<section class="landing-table-section"><div class="landing-section-title"><h2>EZNET WIRELESS — '+metric+' PERFORMANCE</h2></div><div class="landing-table-wrap"><table class="landing-table">'+head+'<tbody>'+rows+'</tbody></table></div></section>';
+ var widths=[72,175,65,65,92,65,65,75,80,78,70,70,90];
+ if(metric!=='IO')widths.push(85,85);
+ var colgroup='<colgroup>'+widths.map(function(w){return '<col style="width:'+w+'px">';}).join('')+'</colgroup>';
+ var tableWidth=widths.reduce(function(a,b){return a+b;},0);
+ return '<section class="landing-table-section eznet-performance-section"><div class="landing-section-title"><h2>EZNET WIRELESS — '+metric+' PERFORMANCE</h2><span class="eznet-scroll-hint">Geser tabel ke kanan untuk kolom lanjutan →</span></div><div class="landing-table-wrap eznet-table-wrap"><table class="landing-table eznet-performance-table" style="width:'+tableWidth+'px;min-width:'+tableWidth+'px">'+colgroup+head+'<tbody>'+rows+'</tbody></table></div></section>';
 }
 function renderEznetPerformance(p){
  var root=document.getElementById('landingMetricSections');
