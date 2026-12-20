@@ -343,22 +343,19 @@ body.arch-snapshot-open{overflow:hidden!important}
 .arch-snap-lower{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:stretch}.arch-snap-lower>.arch-snap-section{margin:5px 0}.arch-snap-lower .arch-snap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.arch-snap-lower .arch-snap-priority{grid-template-columns:1fr;gap:5px}.arch-snap-lower .arch-snap-priority div{padding:6px 10px;font-size:10px}.arch-snap-lower .arch-snap-priority b{font-size:18px;display:inline-block;margin:0 8px}@media(max-width:900px){.arch-snap-panel{min-width:780px}.arch-snap-grid.six{grid-template-columns:repeat(3,1fr)}}
 
 
-/* EZNET WIDTH FIX V4: scoped to EZnet only; other INARA tables untouched. */
-#landingMetricSections .eznet-performance-section{min-width:0;max-width:100%}
-#landingMetricSections .eznet-table-wrap{display:block;max-width:100%;width:100%;overflow-x:auto;overflow-y:auto;scrollbar-gutter:stable;}
-#landingMetricSections .eznet-performance-table{table-layout:fixed;font-size:10.5px;border-collapse:separate;border-spacing:0;}
-#landingMetricSections .eznet-performance-table th,
-#landingMetricSections .eznet-performance-table td{box-sizing:border-box;overflow:hidden;text-overflow:clip;padding:7px 5px;line-height:1.3;vertical-align:middle;}
-#landingMetricSections .eznet-performance-table th{font-size:9.5px;white-space:normal;overflow-wrap:break-word;text-align:center;}
-#landingMetricSections .eznet-performance-table th:nth-child(1),
-#landingMetricSections .eznet-performance-table td:nth-child(1){width:72px!important;min-width:72px!important;max-width:72px!important;}
-#landingMetricSections .eznet-performance-table th:nth-child(2),
-#landingMetricSections .eznet-performance-table td:nth-child(2){width:175px!important;min-width:175px!important;max-width:175px!important;}
-#landingMetricSections .eznet-performance-table .freeze-area{left:72px!important;}
-#landingMetricSections .eznet-performance-table td:not(:nth-child(-n+2)){text-align:center;font-variant-numeric:tabular-nums;}
-#landingMetricSections .eznet-performance-table .freeze-area{text-align:left!important;white-space:nowrap;text-overflow:ellipsis;}
-#landingMetricSections .eznet-scroll-hint{font-size:10px;color:#64748b;white-space:nowrap}
-@media(max-width:760px){#landingMetricSections .eznet-scroll-hint{font-size:9px;white-space:normal;text-align:right;max-width:125px;}}
+/* EZNET V5: INDEPENDENT TABLE - no shared sticky/freeze JS. */
+#landingMetricSections .eznet-performance-section{width:100%;max-width:100%;min-width:0;overflow:hidden}
+#landingMetricSections .eznet-table-wrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:auto;max-height:68vh;border:1px solid #dfe6ef;border-radius:10px;background:#fff;overscroll-behavior:contain}
+#landingMetricSections table.eznet-performance-table{border-spacing:0;border-collapse:separate;table-layout:fixed;margin:0;font:10.5px/1.4 Arial,sans-serif;background:#fff;color:#243447}
+#landingMetricSections .eznet-performance-table th,#landingMetricSections .eznet-performance-table td{box-sizing:border-box;position:static!important;transform:none!important;left:auto!important;min-width:0!important;max-width:none!important;vertical-align:middle;border-right:1px solid #edf0f4;border-bottom:1px solid #e9edf2;padding:7px 6px;overflow:visible;text-overflow:clip;white-space:nowrap}
+#landingMetricSections .eznet-performance-table th{position:sticky!important;top:0!important;z-index:2!important;background:#173c64!important;color:#fff!important;text-align:center;font-size:10px;font-weight:700;white-space:normal;overflow-wrap:normal;line-height:1.3}
+#landingMetricSections .eznet-performance-table td:first-child,#landingMetricSections .eznet-performance-table td:nth-child(2){text-align:left}
+#landingMetricSections .eznet-performance-table td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+#landingMetricSections .eznet-performance-table tbody tr.level-region td{background:#dce8f6;font-weight:800}
+#landingMetricSections .eznet-performance-table tbody tr.level-branch td{background:#edf3fa;font-weight:800}
+#landingMetricSections .eznet-performance-table tbody tr.level-wok td{background:#fff}
+#landingMetricSections .eznet-performance-table tbody tr:hover td{background:#fff9eb}
+#landingMetricSections .eznet-scroll-hint{font-size:10px;color:#64748b;white-space:normal;text-align:right}
 </style>
 </head>
 <body>
@@ -991,18 +988,18 @@ function eznetAreas(){
  Object.keys(br).sort().forEach(function(b){out.push({level:'BRANCH',area:b,branch:b,wok:null});(br[b]||[]).forEach(function(w){out.push({level:'WOK',area:w,branch:b,wok:w});});});
  // Transparan: tampilkan baris unmapped jika memang ada; total region/branch tidak hilang.
  var extra={};(eznetPacked.daily||[]).forEach(function(r){if(r.wok_key==='UNMAPPED WOK')extra[r.branch_key]=1;});
- Object.keys(extra).sort().forEach(function(b){if(!br[b])out.push({level:'BRANCH',area:b,branch:b,wok:null});out.push({level:'WOK',area:'UNMAPPED WOK',branch:b,wok:'UNMAPPED WOK'});});return out;
+ Object.keys(extra).sort().forEach(function(b){if(!br[b])out.push({level:'BRANCH',area:b,branch:b,wok:null});out.push({level:'WOK',area:'UNMAPPED — '+b,branch:b,wok:'UNMAPPED WOK'});});return out;
 }
 function eznetGrowth(cur,prev){return prev===0?null:(cur-prev)/prev*100;}
 function eznetPercent(cur,prev){var p=eznetGrowth(cur,prev);return p===null?'–':landingGrowthHtml(p,false);}
 function eznetValue(x){return Math.round(x).toLocaleString('id-ID');}
 function eznetBuildTable(metric,p){
- var head='<thead><tr><th class="freeze-level">Level</th><th class="freeze-area">Area</th><th>WoW</th><th>WoW-1</th><th>Growth WoW</th><th>MTD</th><th>MTD-1</th><th>MoM</th><th>Prev Year</th><th>YoY</th><th>YTD</th><th>YTD-1</th><th>Growth YTD</th>'+(metric==='IO'?'':'<th>'+(metric==='PS'?'PS to RE':'IO to RE')+'</th><th>MoM (pp)</th>')+'</tr></thead>';
+ var head='<thead><tr><th class="eznet-level">Level</th><th class="eznet-area">Area</th><th>WoW</th><th>WoW-1</th><th>Growth WoW</th><th>MTD</th><th>MTD-1</th><th>MoM</th><th>Prev Year</th><th>YoY</th><th>YTD</th><th>YTD-1</th><th>Growth YTD</th>'+(metric==='IO'?'':'<th>'+(metric==='PS'?'PS to RE':'IO to RE')+'</th><th>MoM (pp)</th>')+'</tr></thead>';
  var rows=eznetAreas().map(function(a){
   var sum=function(m,l,h){return eznetSum(m,l,h,a.branch,a.wok);};
   var wow=sum(metric,p.wowStart,p.wowEnd),wow1=sum(metric,p.wow1Start,p.wow1End),mtd=sum(metric,p.mtdStart,p.mtdEnd),mtd1=sum(metric,p.mtd1Start,p.mtd1End);
   var py=sum(metric,p.pyStart,p.pyEnd),ytd=sum(metric,p.ytdStart,p.ytdEnd),ytd1=sum(metric,p.ytd1Start,p.ytd1End);
-  var html='<tr class="level-'+a.level.toLowerCase()+'"><td class="freeze-level">'+a.level+'</td><td class="freeze-area">'+landingEsc(a.area)+'</td><td>'+eznetValue(wow)+'</td><td>'+eznetValue(wow1)+'</td><td>'+eznetPercent(wow,wow1)+'</td><td>'+eznetValue(mtd)+'</td><td>'+eznetValue(mtd1)+'</td><td>'+eznetPercent(mtd,mtd1)+'</td><td>'+eznetValue(py)+'</td><td>'+(p.pyStart.getFullYear()<2025?'–':eznetPercent(mtd,py))+'</td><td>'+eznetValue(ytd)+'</td><td>'+eznetValue(ytd1)+'</td><td>'+(p.ytd1Start.getFullYear()<2025?'–':eznetPercent(ytd,ytd1))+'</td>';
+  var html='<tr class="level-'+a.level.toLowerCase()+'"><td class="eznet-level">'+a.level+'</td><td class="eznet-area">'+landingEsc(a.area)+'</td><td>'+eznetValue(wow)+'</td><td>'+eznetValue(wow1)+'</td><td>'+eznetPercent(wow,wow1)+'</td><td>'+eznetValue(mtd)+'</td><td>'+eznetValue(mtd1)+'</td><td>'+eznetPercent(mtd,mtd1)+'</td><td>'+eznetValue(py)+'</td><td>'+(p.pyStart.getFullYear()<2025?'–':eznetPercent(mtd,py))+'</td><td>'+eznetValue(ytd)+'</td><td>'+eznetValue(ytd1)+'</td><td>'+(p.ytd1Start.getFullYear()<2025?'–':eznetPercent(ytd,ytd1))+'</td>';
   if(metric!=='IO'){
    var den=metric==='PS'?'RE':'IO',denNow=sum(den,p.mtdStart,p.mtdEnd),denPrev=sum(den,p.mtd1Start,p.mtd1End);
    var ratio=denNow?mtd/denNow*100:null,ratioPrev=denPrev?mtd1/denPrev*100:null;
@@ -1010,11 +1007,11 @@ function eznetBuildTable(metric,p){
   }
   return html+'</tr>';
  }).join('');
- var widths=[72,175,65,65,92,65,65,75,80,78,70,70,90];
- if(metric!=='IO')widths.push(85,85);
+ var widths=[75,182,74,74,92,74,74,78,84,80,75,75,95];
+ if(metric!=='IO')widths.push(92,88);
  var colgroup='<colgroup>'+widths.map(function(w){return '<col style="width:'+w+'px">';}).join('')+'</colgroup>';
  var tableWidth=widths.reduce(function(a,b){return a+b;},0);
- return '<section class="landing-table-section eznet-performance-section"><div class="landing-section-title"><h2>EZNET WIRELESS — '+metric+' PERFORMANCE</h2><span class="eznet-scroll-hint">Geser tabel ke kanan untuk kolom lanjutan →</span></div><div class="landing-table-wrap eznet-table-wrap"><table class="landing-table eznet-performance-table" style="width:'+tableWidth+'px;min-width:'+tableWidth+'px">'+colgroup+head+'<tbody>'+rows+'</tbody></table></div></section>';
+ return '<section class="landing-table-section eznet-performance-section"><div class="landing-section-title"><h2>EZNET WIRELESS — '+metric+' PERFORMANCE</h2><span class="eznet-scroll-hint">Geser tabel ke kanan untuk kolom lanjutan →</span></div><div class="eznet-table-wrap"><table class="eznet-performance-table" style="width:'+tableWidth+'px;min-width:'+tableWidth+'px">'+colgroup+head+'<tbody>'+rows+'</tbody></table></div></section>';
 }
 function renderEznetPerformance(p){
  var root=document.getElementById('landingMetricSections');
