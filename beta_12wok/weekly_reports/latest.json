@@ -1,9 +1,9 @@
 {
   "status": "COMPLETE",
-  "date": "2026-12-22",
-  "weekly_label": "2026-12-21 – 2026-12-22",
+  "date": "2026-12-23",
+  "weekly_label": "2026-12-21 – 2026-12-23",
   "regional": {
-    "png": "weekly_reports/2026-12-22/INARA_WEEKLY_REGIONAL_V8_4_4.png",
+    "png": "weekly_reports/2026-12-23/INARA_WEEKLY_REGIONAL_V8_4_4.png",
     "insight": {
       "name": "BALINUSRA",
       "level": "REGION",
@@ -11,34 +11,34 @@
       "sections": [
         {
           "title": "Performance Overview",
-          "text": "IO 753 (+3,7 % WoW) | MoM +12,6 %; RE 711 (+1,7 % WoW) | MoM +11,0 %; PS 595 (+16,4 % WoW) | MoM +6,6 %."
+          "text": "IO 1.086 (+1,1 % WoW) | MoM +11,7 %; RE 1.036 (+1,5 % WoW) | MoM +10,4 %; PS 847 (+13,8 % WoW) | MoM +6,5 %."
         },
         {
           "title": "Top Performance",
-          "text": "Top WOK berdasarkan gap absolut WoW. RE: BALI BARAT +15 (+26,8 %), SUMBA +6 (+23,1 %) | PS: LOMBOK +32 (+41,6 %), BALI BARAT +22 (+47,8 %)"
+          "text": "Top WOK berdasarkan gap absolut WoW. RE: SUMBAWA BARAT +17 (+36,2 %), SUMBA +12 (+34,3 %) | PS: LOMBOK +34 (+29,3 %), BALI TENGAH +28 (+20,1 %)"
         },
         {
           "title": "Bottom Performance",
-          "text": "Bottom WOK berdasarkan gap absolut WoW. RE: KUPANG ROTE -9 (-12,2 %), FLORES TIMUR -8 (-25,0 %) | PS: KUPANG ROTE -16 (-28,1 %), FLORES TIMUR -5 (-18,5 %)"
+          "text": "Bottom WOK berdasarkan gap absolut WoW. RE: MANGGARAI -14 (-23,0 %), ENDE SIKKA -12 (-11,8 %) | PS: KUPANG ROTE -22 (-27,8 %), SUMBAWA BARAT -4 (-10,8 %)"
         },
         {
           "title": "Conversion",
-          "text": "PS to RE 83,7% (+10,6 pp WoW); IO to RE 94,4% (-1,9 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+          "text": "PS to RE 81,8% (+8,9 pp WoW); IO to RE 95,4% (+0,3 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
         },
         {
           "title": "SF & Channel Driver",
-          "text": "Active RE 264 (-2,9 % WoW); Active PS 261 (+10,1 % WoW); DJP 1.056 (-20,2 % WoW); RE Agency 587 (+2,4 % WoW); RE GraPARI 74 (+5,7 % WoW); PS Agency 529 (+19,7 % WoW); PS GraPARI 38 (+22,6 % WoW)."
+          "text": "Active RE 315 (-1,3 % WoW); Active PS 314 (+9,0 % WoW); DJP 1.958 (-23,3 % WoW); RE Agency 862 (+3,5 % WoW); RE GraPARI 100 (-4,8 % WoW); PS Agency 751 (+17,2 % WoW); PS GraPARI 56 (+7,7 % WoW)."
         },
         {
           "title": "Action Focus",
-          "text": "Review RE KUPANG ROTE, FLORES TIMUR; Review PS KUPANG ROTE, FLORES TIMUR; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+          "text": "Review RE MANGGARAI, ENDE SIKKA; Review PS KUPANG ROTE, SUMBAWA BARAT; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
         }
       ]
     }
   },
   "branches": {
     "DENPASAR": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_BRANCH_DENPASAR.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_BRANCH_DENPASAR.png",
       "insight": {
         "name": "DENPASAR",
         "level": "BRANCH",
@@ -46,27 +46,27 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 256 (+3,2 % WoW) | MoM +5,2 %; RE 248 (+6,9 % WoW) | MoM +3,6 %; PS 219 (+25,9 % WoW) | MoM +4,6 %."
+            "text": "IO 356 (-1,1 % WoW) | MoM +4,0 %; RE 344 (+2,7 % WoW) | MoM +2,6 %; PS 312 (+18,2 % WoW) | MoM +4,1 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top WOK berdasarkan gap absolut WoW. RE: BALI BARAT +15 (+26,8 %), BALI TENGAH +0 (+0,0 %) | PS: BALI BARAT +22 (+47,8 %), BALI TENGAH +20 (+21,3 %)"
+            "text": "Top WOK berdasarkan gap absolut WoW. RE: BALI BARAT +9 (+10,6 %), BALI TENGAH +5 (+2,9 %) | PS: BALI TENGAH +28 (+20,1 %), BALI BARAT +22 (+32,8 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom WOK berdasarkan gap absolut WoW. RE: BALI TIMUR +0 (+0,0 %) | PS: BALI TIMUR -1 (-2,9 %)"
+            "text": "Bottom WOK berdasarkan gap absolut WoW. RE: BALI TIMUR -3 (-3,9 %) | PS: BALI TIMUR -2 (-3,5 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 88,3% (+13,3 pp WoW); IO to RE 96,9% (+3,4 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 90,7% (+11,9 pp WoW); IO to RE 96,6% (+3,5 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 83 (+7,8 % WoW); Active PS 85 (+14,9 % WoW); DJP 370 (-31,0 % WoW); RE Agency 210 (+13,5 % WoW); RE GraPARI 19 (+18,8 % WoW); PS Agency 196 (+28,1 % WoW); PS GraPARI 11 (+175,0 % WoW)."
+            "text": "Active RE 94 (+5,6 % WoW); Active PS 96 (+10,3 % WoW); DJP 628 (-36,2 % WoW); RE Agency 289 (+5,5 % WoW); RE GraPARI 27 (+17,4 % WoW); PS Agency 276 (+21,1 % WoW); PS GraPARI 17 (+54,5 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Review PS BALI TIMUR; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review RE BALI TIMUR; Review PS BALI TIMUR; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       },
@@ -75,10 +75,10 @@
         "BALI TENGAH",
         "BALI TIMUR"
       ],
-      "zip": "weekly_reports/2026-12-22/WEEKLY_DENPASAR_2026-12-22.zip"
+      "zip": "weekly_reports/2026-12-23/WEEKLY_DENPASAR_2026-12-23.zip"
     },
     "FLORES": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_BRANCH_FLORES.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_BRANCH_FLORES.png",
       "insight": {
         "name": "FLORES",
         "level": "BRANCH",
@@ -86,27 +86,27 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 145 (+0,7 % WoW) | MoM +42,4 %; RE 129 (-7,9 % WoW) | MoM +39,4 %; PS 93 (-7,9 % WoW) | MoM +15,2 %."
+            "text": "IO 198 (-8,8 % WoW) | MoM +38,7 %; RE 178 (-15,2 % WoW) | MoM +36,0 %; PS 146 (+13,2 % WoW) | MoM +17,4 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top WOK berdasarkan gap absolut WoW. RE: ENDE SIKKA +3 (+4,5 %), MANGGARAI -6 (-14,6 %) | PS: ENDE SIKKA +0 (+0,0 %), MANGGARAI -3 (-9,7 %)"
+            "text": "Top WOK berdasarkan gap absolut WoW. RE: FLORES TIMUR -5 (-10,9 %), ENDE SIKKA -12 (-11,8 %) | PS: MANGGARAI +18 (+52,9 %), ENDE SIKKA +1 (+1,7 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom WOK berdasarkan gap absolut WoW. RE: FLORES TIMUR -8 (-25,0 %) | PS: FLORES TIMUR -5 (-18,5 %)"
+            "text": "Bottom WOK berdasarkan gap absolut WoW. RE: MANGGARAI -14 (-23,0 %) | PS: FLORES TIMUR -2 (-5,7 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 72,1% (+0,0 pp WoW); IO to RE 89,0% (-8,2 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 82,0% (+20,6 pp WoW); IO to RE 89,9% (-6,9 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 39 (-22,0 % WoW); Active PS 43 (+16,2 % WoW); DJP 57 (-52,9 % WoW); RE Agency 99 (-12,4 % WoW); RE GraPARI 25 (+13,6 % WoW); PS Agency 80 (+5,3 % WoW); PS GraPARI 9 (-43,8 % WoW)."
+            "text": "Active RE 49 (-14,0 % WoW); Active PS 50 (+19,0 % WoW); DJP 80 (-63,0 % WoW); RE Agency 141 (-16,1 % WoW); RE GraPARI 29 (-14,7 % WoW); PS Agency 124 (+24,0 % WoW); PS GraPARI 16 (-15,8 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Review RE FLORES TIMUR; Review PS FLORES TIMUR; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review RE MANGGARAI; Review PS FLORES TIMUR; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       },
@@ -115,10 +115,10 @@
         "FLORES TIMUR",
         "MANGGARAI"
       ],
-      "zip": "weekly_reports/2026-12-22/WEEKLY_FLORES_2026-12-22.zip"
+      "zip": "weekly_reports/2026-12-23/WEEKLY_FLORES_2026-12-23.zip"
     },
     "KUPANG": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_BRANCH_KUPANG.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_BRANCH_KUPANG.png",
       "insight": {
         "name": "KUPANG",
         "level": "BRANCH",
@@ -126,23 +126,23 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 141 (-6,0 % WoW) | MoM +23,6 %; RE 136 (-6,2 % WoW) | MoM +22,4 %; PS 101 (-1,0 % WoW) | MoM +16,5 %."
+            "text": "IO 223 (+7,2 % WoW) | MoM +23,9 %; RE 217 (+6,9 % WoW) | MoM +23,0 %; PS 145 (-3,3 % WoW) | MoM +14,5 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top WOK berdasarkan gap absolut WoW. RE: SUMBA +6 (+23,1 %), MALAKA TIMTIM BELU -7 (-15,6 %) | PS: MALAKA TIMTIM BELU +15 (+62,5 %), SUMBA +0 (+0,0 %)"
+            "text": "Top WOK berdasarkan gap absolut WoW. RE: SUMBA +12 (+34,3 %), MALAKA TIMTIM BELU +5 (+7,5 %) | PS: MALAKA TIMTIM BELU +15 (+35,7 %), SUMBA +2 (+6,9 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom WOK berdasarkan gap absolut WoW. RE: KUPANG ROTE -9 (-12,2 %) | PS: KUPANG ROTE -16 (-28,1 %)"
+            "text": "Bottom WOK berdasarkan gap absolut WoW. RE: KUPANG ROTE -3 (-3,0 %) | PS: KUPANG ROTE -22 (-27,8 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 74,3% (+4,0 pp WoW); IO to RE 96,5% (-0,2 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 66,8% (-7,1 pp WoW); IO to RE 97,3% (-0,3 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 63 (+6,8 % WoW); Active PS 52 (+4,0 % WoW); DJP 135 (-30,1 % WoW); RE Agency 115 (-8,0 % WoW); RE GraPARI 9 (-25,0 % WoW); PS Agency 97 (+4,3 % WoW); PS GraPARI 2 (-60,0 % WoW)."
+            "text": "Active RE 74 (+8,8 % WoW); Active PS 67 (+3,1 % WoW); DJP 260 (-21,0 % WoW); RE Agency 187 (+12,0 % WoW); RE GraPARI 13 (-27,8 % WoW); PS Agency 141 (+4,4 % WoW); PS GraPARI 2 (-77,8 % WoW)."
           },
           {
             "title": "Action Focus",
@@ -155,10 +155,10 @@
         "MALAKA TIMTIM BELU",
         "SUMBA"
       ],
-      "zip": "weekly_reports/2026-12-22/WEEKLY_KUPANG_2026-12-22.zip"
+      "zip": "weekly_reports/2026-12-23/WEEKLY_KUPANG_2026-12-23.zip"
     },
     "MATARAM": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_BRANCH_MATARAM.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_BRANCH_MATARAM.png",
       "insight": {
         "name": "MATARAM",
         "level": "BRANCH",
@@ -166,27 +166,27 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 211 (+14,7 % WoW) | MoM +0,2 %; RE 198 (+8,8 % WoW) | MoM -1,2 %; PS 182 (+35,8 % WoW) | MoM -0,9 %."
+            "text": "IO 309 (+6,9 % WoW) | MoM +0,6 %; RE 297 (+8,8 % WoW) | MoM -0,6 %; PS 244 (+21,4 % WoW) | MoM -0,8 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top WOK berdasarkan gap absolut WoW. RE: SUMBAWA BARAT +6 (+16,7 %), LOMBOK +5 (+4,9 %) | PS: LOMBOK +32 (+41,6 %), SUMBAWA TIMUR +9 (+27,3 %)"
+            "text": "Top WOK berdasarkan gap absolut WoW. RE: SUMBAWA BARAT +17 (+36,2 %), SUMBAWA TIMUR +4 (+5,8 %) | PS: LOMBOK +34 (+29,3 %), SUMBAWA TIMUR +13 (+27,1 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom WOK berdasarkan gap absolut WoW. RE: SUMBAWA TIMUR +4 (+9,1 %) | PS: SUMBAWA BARAT +6 (+25,0 %)"
+            "text": "Bottom WOK berdasarkan gap absolut WoW. RE: LOMBOK +3 (+1,9 %) | PS: SUMBAWA BARAT -4 (-10,8 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 91,9% (+18,3 pp WoW); IO to RE 93,8% (-5,1 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 82,2% (+8,6 pp WoW); IO to RE 96,1% (+1,6 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 79 (-8,1 % WoW); Active PS 81 (+6,6 % WoW); DJP 494 (+4,4 % WoW); RE Agency 163 (+8,7 % WoW); RE GraPARI 21 (+5,0 % WoW); PS Agency 156 (+30,0 % WoW); PS GraPARI 16 (+166,7 % WoW)."
+            "text": "Active RE 98 (-6,7 % WoW); Active PS 101 (+7,4 % WoW); DJP 990 (-3,4 % WoW); RE Agency 245 (+9,4 % WoW); RE GraPARI 31 (+3,3 % WoW); PS Agency 210 (+18,0 % WoW); PS GraPARI 21 (+61,5 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Jaga kenaikan RE/PS dan monitor wilayah yang mulai melemah; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review PS SUMBAWA BARAT; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       },
@@ -195,12 +195,12 @@
         "SUMBAWA BARAT",
         "SUMBAWA TIMUR"
       ],
-      "zip": "weekly_reports/2026-12-22/WEEKLY_MATARAM_2026-12-22.zip"
+      "zip": "weekly_reports/2026-12-23/WEEKLY_MATARAM_2026-12-23.zip"
     }
   },
   "woks": {
     "BALI BARAT": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_BALI_BARAT.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_BALI_BARAT.png",
       "insight": {
         "name": "BALI BARAT",
         "level": "WOK",
@@ -208,33 +208,33 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 72 (+24,1 % WoW) | MoM +3,9 %; RE 71 (+26,8 % WoW) | MoM +4,4 %; PS 68 (+47,8 % WoW) | MoM +4,4 %."
+            "text": "IO 95 (+8,0 % WoW) | MoM +2,5 %; RE 94 (+10,6 % WoW) | MoM +2,9 %; PS 89 (+32,8 % WoW) | MoM +1,9 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: TABANAN +9 (+37,5 %), BULELENG +6 (+26,1 %) | PS: BULELENG +16 (+80,0 %), TABANAN +9 (+50,0 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: BULELENG +4 (+11,8 %), TABANAN +3 (+7,1 %) | PS: BULELENG +15 (+48,4 %), TABANAN +7 (+25,0 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: JEMBRANA +0 (+0,0 %) | PS: JEMBRANA -3 (-37,5 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: JEMBRANA +1 (+11,1 %) | PS: JEMBRANA +0 (+0,0 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 95,8% (+13,7 pp WoW); IO to RE 98,6% (+2,0 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 94,7% (+15,9 pp WoW); IO to RE 98,9% (+2,3 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 24 (+20,0 % WoW); Active PS 24 (+20,0 % WoW); DJP 150 (-4,5 % WoW); RE Agency 67 (+45,7 % WoW); RE GraPARI 1 (-85,7 % WoW); PS Agency 67 (+59,5 % WoW); PS GraPARI 0 (-100,0 % WoW)."
+            "text": "Active RE 27 (+17,4 % WoW); Active PS 27 (+12,5 % WoW); DJP 239 (-29,3 % WoW); RE Agency 88 (+18,9 % WoW); RE GraPARI 2 (-75,0 % WoW); PS Agency 88 (+44,3 % WoW); PS GraPARI 0 (-100,0 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Review PS JEMBRANA; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Jaga kenaikan RE/PS dan monitor wilayah yang mulai melemah; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       }
     },
     "BALI TENGAH": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_BALI_TENGAH.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_BALI_TENGAH.png",
       "insight": {
         "name": "BALI TENGAH",
         "level": "WOK",
@@ -242,23 +242,23 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 128 (-5,2 % WoW) | MoM +4,0 %; RE 123 (+0,0 % WoW) | MoM +3,2 %; PS 114 (+21,3 % WoW) | MoM +3,5 %."
+            "text": "IO 182 (-3,2 % WoW) | MoM +3,0 %; RE 176 (+2,9 % WoW) | MoM +2,6 %; PS 167 (+20,1 % WoW) | MoM +3,4 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: BADUNG +7 (+14,9 %) | PS: KOTA DENPASAR +11 (+20,4 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: BADUNG +10 (+14,7 %) | PS: KOTA DENPASAR +16 (+20,3 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: KOTA DENPASAR -7 (-9,2 %) | PS: BADUNG +9 (+22,5 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: KOTA DENPASAR -5 (-4,9 %) | PS: BADUNG +12 (+20,0 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 92,7% (+16,3 pp WoW); IO to RE 96,1% (+5,0 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 94,9% (+13,6 pp WoW); IO to RE 96,7% (+5,7 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 36 (+0,0 % WoW); Active PS 44 (+25,7 % WoW); DJP 201 (-44,0 % WoW); RE Agency 97 (+2,1 % WoW); RE GraPARI 15 (+114,3 % WoW); PS Agency 98 (+19,5 % WoW); PS GraPARI 10 (+400,0 % WoW)."
+            "text": "Active RE 41 (+0,0 % WoW); Active PS 47 (+9,3 % WoW); DJP 361 (-39,4 % WoW); RE Agency 137 (+3,0 % WoW); RE GraPARI 21 (+110,0 % WoW); PS Agency 137 (+18,1 % WoW); PS GraPARI 16 (+128,6 % WoW)."
           },
           {
             "title": "Action Focus",
@@ -268,7 +268,7 @@
       }
     },
     "BALI TIMUR": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_BALI_TIMUR.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_BALI_TIMUR.png",
       "insight": {
         "name": "BALI TIMUR",
         "level": "WOK",
@@ -276,33 +276,33 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 53 (-1,9 % WoW) | MoM +4,4 %; RE 51 (+0,0 % WoW) | MoM +2,8 %; PS 33 (-2,9 % WoW) | MoM +6,8 %."
+            "text": "IO 78 (-6,0 % WoW) | MoM +3,4 %; RE 74 (-3,9 % WoW) | MoM +1,9 %; PS 55 (-3,5 % WoW) | MoM +8,6 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: KLUNGKUNG +5 (+100,0 %), KARANG ASEM +1 (+10,0 %) | PS: KARANG ASEM +3 (+60,0 %), BANGLI +2 (+66,7 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: KLUNGKUNG +6 (+60,0 %), BANGLI +2 (+18,2 %) | PS: BANGLI +5 (+125,0 %), KLUNGKUNG +2 (+25,0 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: GIANYAR -6 (-21,4 %), BANGLI -1 (-12,5 %) | PS: GIANYAR -7 (-33,3 %), KLUNGKUNG +1 (+20,0 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: GIANYAR -11 (-26,8 %), KARANG ASEM +0 (+0,0 %) | PS: GIANYAR -9 (-26,5 %), KARANG ASEM +0 (+0,0 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 64,7% (-2,0 pp WoW); IO to RE 96,2% (+1,8 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 74,3% (+0,3 pp WoW); IO to RE 94,9% (+2,1 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 23 (+9,5 % WoW); Active PS 17 (-10,5 % WoW); DJP 19 (-5,0 % WoW); RE Agency 46 (+4,5 % WoW); RE GraPARI 2 (+0,0 % WoW); PS Agency 31 (+6,9 % WoW)."
+            "text": "Active RE 26 (+4,0 % WoW); Active PS 22 (+10,0 % WoW); DJP 28 (-44,0 % WoW); RE Agency 64 (-4,5 % WoW); RE GraPARI 4 (-20,0 % WoW); PS Agency 51 (+0,0 % WoW); PS GraPARI 1 (+0,0 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Review RE GIANYAR, BANGLI; Review PS GIANYAR; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review RE GIANYAR; Review PS GIANYAR; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       }
     },
     "ENDE SIKKA": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_ENDE_SIKKA.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_ENDE_SIKKA.png",
       "insight": {
         "name": "ENDE SIKKA",
         "level": "WOK",
@@ -310,23 +310,23 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 78 (+13,0 % WoW) | MoM +74,8 %; RE 70 (+4,5 % WoW) | MoM +69,7 %; PS 43 (+0,0 % WoW) | MoM +22,0 %."
+            "text": "IO 99 (-5,7 % WoW) | MoM +70,0 %; RE 90 (-11,8 % WoW) | MoM +65,3 %; PS 61 (+1,7 % WoW) | MoM +23,6 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: ENDE +9 (+36,0 %) | PS: ENDE +3 (+15,8 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: ENDE +6 (+16,2 %) | PS: ENDE +9 (+36,0 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: SIKKA -6 (-14,3 %) | PS: SIKKA -3 (-12,5 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: SIKKA -18 (-27,7 %) | PS: SIKKA -8 (-22,9 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 61,4% (-2,8 pp WoW); IO to RE 89,7% (-7,4 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 67,8% (+9,0 pp WoW); IO to RE 90,9% (-6,2 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 21 (-8,7 % WoW); Active PS 19 (+11,8 % WoW); DJP 52 (-1,9 % WoW); RE Agency 58 (+1,8 % WoW); RE GraPARI 12 (+71,4 % WoW); PS Agency 38 (-5,0 % WoW); PS GraPARI 2 (-33,3 % WoW)."
+            "text": "Active RE 24 (-4,0 % WoW); Active PS 22 (+10,0 % WoW); DJP 66 (-35,9 % WoW); RE Agency 75 (-11,8 % WoW); RE GraPARI 14 (+7,7 % WoW); PS Agency 54 (-1,8 % WoW); PS GraPARI 3 (-25,0 % WoW)."
           },
           {
             "title": "Action Focus",
@@ -336,7 +336,7 @@
       }
     },
     "FLORES TIMUR": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_FLORES_TIMUR.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_FLORES_TIMUR.png",
       "insight": {
         "name": "FLORES TIMUR",
         "level": "WOK",
@@ -344,23 +344,23 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 25 (-24,2 % WoW) | MoM +15,4 %; RE 24 (-25,0 % WoW) | MoM +16,9 %; PS 22 (-18,5 % WoW) | MoM +16,9 %."
+            "text": "IO 42 (-10,6 % WoW) | MoM +14,5 %; RE 41 (-10,9 % WoW) | MoM +16,3 %; PS 33 (-5,7 % WoW) | MoM +17,2 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: LEMBATA +0 (+0,0 %), FLORES TIMUR -2 (-22,2 %) | PS: FLORES TIMUR +1 (+11,1 %), LEMBATA -1 (-25,0 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: LEMBATA +3 (+60,0 %), FLORES TIMUR -3 (-16,7 %) | PS: FLORES TIMUR +1 (+7,7 %), LEMBATA +0 (+0,0 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: ALOR -6 (-31,6 %) | PS: ALOR -5 (-35,7 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: ALOR -5 (-21,7 %) | PS: ALOR -3 (-18,8 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 91,7% (+7,3 pp WoW); IO to RE 96,0% (-1,0 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 80,5% (+4,4 pp WoW); IO to RE 97,6% (-0,3 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 7 (-22,2 % WoW); Active PS 8 (+0,0 % WoW); DJP 0 (-100,0 % WoW); RE Agency 15 (-31,8 % WoW); RE GraPARI 8 (-20,0 % WoW); PS Agency 15 (-6,2 % WoW); PS GraPARI 6 (-14,3 % WoW)."
+            "text": "Active RE 10 (+0,0 % WoW); Active PS 10 (+11,1 % WoW); DJP 4 (-92,9 % WoW); RE Agency 29 (-12,1 % WoW); RE GraPARI 10 (-23,1 % WoW); PS Agency 22 (+0,0 % WoW); PS GraPARI 10 (+11,1 % WoW)."
           },
           {
             "title": "Action Focus",
@@ -370,7 +370,7 @@
       }
     },
     "MANGGARAI": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_MANGGARAI.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_MANGGARAI.png",
       "insight": {
         "name": "MANGGARAI",
         "level": "WOK",
@@ -378,33 +378,33 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 42 (+0,0 % WoW) | MoM +31,0 %; RE 35 (-14,6 % WoW) | MoM +28,3 %; PS 28 (-9,7 % WoW) | MoM +7,6 %."
+            "text": "IO 57 (-10,9 % WoW) | MoM +26,7 %; RE 47 (-23,0 % WoW) | MoM +24,0 %; PS 52 (+52,9 % WoW) | MoM +11,3 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: MANGGARAI BARAT +5 (+45,5 %), MANGGARAI TIMUR +0 (+0,0 %) | PS: MANGGARAI +4 (+80,0 %), NGADA +1 (+12,5 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: NGADA +1 (+14,3 %), MANGGARAI TIMUR +0 (+0,0 %) | PS: MANGGARAI +20 (+285,7 %), NGADA +4 (+50,0 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: MANGGARAI -6 (-30,0 %), NAGEKEO -3 (-75,0 %) | PS: MANGGARAI BARAT -4 (-28,6 %), MANGGARAI TIMUR -3 (-100,0 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: MANGGARAI -9 (-33,3 %), MANGGARAI BARAT -3 (-13,6 %) | PS: MANGGARAI TIMUR -3 (-100,0 %), MANGGARAI BARAT -2 (-13,3 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 80,0% (+4,4 pp WoW); IO to RE 83,3% (-14,3 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 110,6% (+54,9 pp WoW); IO to RE 82,5% (-12,8 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 11 (-38,9 % WoW); Active PS 16 (+33,3 % WoW); DJP 5 (-83,3 % WoW); RE Agency 26 (-23,5 % WoW); RE GraPARI 5 (+0,0 % WoW); PS Agency 27 (+35,0 % WoW); PS GraPARI 1 (-83,3 % WoW)."
+            "text": "Active RE 15 (-31,8 % WoW); Active PS 18 (+38,5 % WoW); DJP 10 (-82,5 % WoW); RE Agency 37 (-26,0 % WoW); RE GraPARI 5 (-37,5 % WoW); PS Agency 48 (+108,7 % WoW); PS GraPARI 3 (-50,0 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Review RE MANGGARAI, NAGEKEO; Review PS MANGGARAI BARAT, MANGGARAI TIMUR; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review RE MANGGARAI, MANGGARAI BARAT; Review PS MANGGARAI TIMUR, MANGGARAI BARAT; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       }
     },
     "KUPANG ROTE": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_KUPANG_ROTE.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_KUPANG_ROTE.png",
       "insight": {
         "name": "KUPANG ROTE",
         "level": "WOK",
@@ -412,23 +412,23 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 68 (-11,7 % WoW) | MoM +28,7 %; RE 65 (-12,2 % WoW) | MoM +30,7 %; PS 41 (-28,1 % WoW) | MoM +13,0 %."
+            "text": "IO 102 (-1,9 % WoW) | MoM +28,5 %; RE 98 (-3,0 % WoW) | MoM +30,2 %; PS 57 (-27,8 % WoW) | MoM +10,9 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: KUPANG +4 (+66,7 %), ROTE NDAO +1 (+50,0 %) | PS: ROTE NDAO +3 (+300,0 %), KUPANG -1 (-16,7 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: KUPANG +10 (+100,0 %), ROTE NDAO +1 (+50,0 %) | PS: ROTE NDAO +2 (+66,7 %), KUPANG +1 (+16,7 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: KOTA KUPANG -14 (-21,2 %) | PS: KOTA KUPANG -18 (-36,0 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: KOTA KUPANG -14 (-15,7 %) | PS: KOTA KUPANG -25 (-35,7 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 63,1% (-13,9 pp WoW); IO to RE 95,6% (-0,5 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 58,2% (-20,0 pp WoW); IO to RE 96,1% (-1,0 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 24 (+9,1 % WoW); Active PS 15 (-34,8 % WoW); DJP 26 (-75,0 % WoW); RE Agency 54 (-12,9 % WoW); RE GraPARI 3 (-25,0 % WoW); PS Agency 41 (-24,1 % WoW); PS GraPARI 0 (-100,0 % WoW)."
+            "text": "Active RE 29 (+11,5 % WoW); Active PS 19 (-32,1 % WoW); DJP 58 (-68,5 % WoW); RE Agency 83 (+3,8 % WoW); RE GraPARI 4 (-33,3 % WoW); PS Agency 57 (-20,8 % WoW); PS GraPARI 0 (-100,0 % WoW)."
           },
           {
             "title": "Action Focus",
@@ -438,7 +438,7 @@
       }
     },
     "MALAKA TIMTIM BELU": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_MALAKA_TIMTIM_BELU.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_MALAKA_TIMTIM_BELU.png",
       "insight": {
         "name": "MALAKA TIMTIM BELU",
         "level": "WOK",
@@ -446,33 +446,33 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 39 (-17,0 % WoW) | MoM +28,7 %; RE 38 (-15,6 % WoW) | MoM +27,6 %; PS 39 (+62,5 % WoW) | MoM +31,1 %."
+            "text": "IO 73 (+5,8 % WoW) | MoM +30,8 %; RE 72 (+7,5 % WoW) | MoM +29,8 %; PS 57 (+35,7 % WoW) | MoM +32,0 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: MALAKA +3 (+75,0 %), TIMOR TENGAH SELATAN +2 (+22,2 %) | PS: TIMOR TENGAH SELATAN +7 (+350,0 %), MALAKA +5 (—)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: MALAKA +11 (+122,2 %), TIMOR TENGAH SELATAN +4 (+30,8 %) | PS: TIMOR TENGAH SELATAN +11 (+275,0 %), MALAKA +6 (+200,0 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: TIMOR TENGAH UTARA -7 (-46,7 %), BELU -5 (-29,4 %) | PS: TIMOR TENGAH UTARA +1 (+16,7 %), BELU +2 (+12,5 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: BELU -5 (-20,0 %), TIMOR TENGAH UTARA -5 (-25,0 %) | PS: BELU -3 (-13,0 %), TIMOR TENGAH UTARA +1 (+8,3 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 102,6% (+49,3 pp WoW); IO to RE 97,4% (+1,7 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 79,2% (+16,5 pp WoW); IO to RE 98,6% (+1,5 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 26 (+0,0 % WoW); Active PS 25 (+47,1 % WoW); DJP 84 (+121,1 % WoW); RE Agency 36 (-12,2 % WoW); RE GraPARI 1 (-75,0 % WoW); PS Agency 38 (+81,0 % WoW); PS GraPARI 1 (-50,0 % WoW)."
+            "text": "Active RE 30 (+0,0 % WoW); Active PS 33 (+32,0 % WoW); DJP 131 (+118,3 % WoW); RE Agency 65 (+14,0 % WoW); RE GraPARI 3 (-62,5 % WoW); PS Agency 56 (+47,4 % WoW); PS GraPARI 1 (-66,7 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Review RE TIMOR TENGAH UTARA, BELU; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review RE BELU, TIMOR TENGAH UTARA; Review PS BELU; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       }
     },
     "SUMBA": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_SUMBA.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_SUMBA.png",
       "insight": {
         "name": "SUMBA",
         "level": "WOK",
@@ -480,33 +480,33 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 33 (+26,9 % WoW) | MoM +1,6 %; RE 32 (+23,1 % WoW) | MoM +0,4 %; PS 21 (+0,0 % WoW) | MoM +2,4 %."
+            "text": "IO 48 (+37,1 % WoW) | MoM +1,5 %; RE 47 (+34,3 % WoW) | MoM +1,6 %; PS 31 (+6,9 % WoW) | MoM -1,6 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: SUMBA TIMUR +4 (+30,8 %), SUMBA TENGAH +2 (—) | PS: SABU RAIJUA +1 (+100,0 %), SUMBA BARAT +0 (+0,0 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: SUMBA TIMUR +9 (+52,9 %), SUMBA BARAT +5 (+62,5 %) | PS: SUMBA BARAT +3 (+37,5 %), SABU RAIJUA +1 (+100,0 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: SUMBA BARAT DAYA -2 (-33,3 %), SUMBA BARAT +0 (+0,0 %) | PS: SUMBA BARAT DAYA -1 (-33,3 %), SUMBA TIMUR -1 (-10,0 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: SUMBA BARAT DAYA -5 (-50,0 %), SABU RAIJUA +1 (—) | PS: SUMBA BARAT DAYA -2 (-40,0 %), SUMBA TENGAH +0 (+0,0 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 65,6% (-15,2 pp WoW); IO to RE 97,0% (-3,0 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 66,0% (-16,9 pp WoW); IO to RE 97,9% (-2,1 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 13 (+18,2 % WoW); Active PS 12 (+20,0 % WoW); DJP 25 (-51,0 % WoW); RE Agency 25 (+13,6 % WoW); RE GraPARI 5 (+25,0 % WoW); PS Agency 18 (+0,0 % WoW); PS GraPARI 1 (-50,0 % WoW)."
+            "text": "Active RE 15 (+25,0 % WoW); Active PS 15 (+25,0 % WoW); DJP 71 (-16,5 % WoW); RE Agency 39 (+30,0 % WoW); RE GraPARI 6 (+50,0 % WoW); PS Agency 28 (+12,0 % WoW); PS GraPARI 1 (-66,7 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Review RE SUMBA BARAT DAYA; Review PS SUMBA BARAT DAYA, SUMBA TIMUR; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review RE SUMBA BARAT DAYA; Review PS SUMBA BARAT DAYA; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       }
     },
     "LOMBOK": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_LOMBOK.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_LOMBOK.png",
       "insight": {
         "name": "LOMBOK",
         "level": "WOK",
@@ -514,33 +514,33 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 116 (+13,7 % WoW) | MoM +6,8 %; RE 107 (+4,9 % WoW) | MoM +5,1 %; PS 109 (+41,6 % WoW) | MoM +3,1 %."
+            "text": "IO 169 (+4,3 % WoW) | MoM +8,3 %; RE 160 (+1,9 % WoW) | MoM +6,8 %; PS 150 (+29,3 % WoW) | MoM +5,2 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: KOTA MATARAM +10 (+31,2 %), LOMBOK BARAT +2 (+5,9 %) | PS: KOTA MATARAM +14 (+51,9 %), LOMBOK BARAT +11 (+40,7 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: LOMBOK BARAT +8 (+17,8 %), KOTA MATARAM +6 (+10,9 %) | PS: KOTA MATARAM +18 (+43,9 %), LOMBOK BARAT +15 (+40,5 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: LOMBOK TENGAH -4 (-25,0 %), LOMBOK UTARA -4 (-57,1 %) | PS: LOMBOK TENGAH -3 (-25,0 %), LOMBOK UTARA +3 (+150,0 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: LOMBOK TENGAH -5 (-20,8 %), LOMBOK TIMUR -4 (-19,0 %) | PS: LOMBOK TENGAH -2 (-11,8 %), LOMBOK TIMUR +1 (+5,9 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 101,9% (+26,4 pp WoW); IO to RE 92,2% (-7,8 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 93,8% (+19,9 pp WoW); IO to RE 94,7% (-2,2 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 46 (-13,2 % WoW); Active PS 51 (+10,9 % WoW); DJP 314 (-1,9 % WoW); RE Agency 96 (+7,9 % WoW); RE GraPARI 6 (+0,0 % WoW); PS Agency 97 (+38,6 % WoW); PS GraPARI 5 (+400,0 % WoW)."
+            "text": "Active RE 58 (-9,4 % WoW); Active PS 63 (+8,6 % WoW); DJP 650 (+0,6 % WoW); RE Agency 142 (+5,2 % WoW); RE GraPARI 10 (+0,0 % WoW); PS Agency 134 (+26,4 % WoW); PS GraPARI 7 (+133,3 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Review RE LOMBOK TENGAH, LOMBOK UTARA; Review PS LOMBOK TENGAH; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review RE LOMBOK TENGAH, LOMBOK TIMUR; Review PS LOMBOK TENGAH; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       }
     },
     "SUMBAWA BARAT": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_SUMBAWA_BARAT.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_SUMBAWA_BARAT.png",
       "insight": {
         "name": "SUMBAWA BARAT",
         "level": "WOK",
@@ -548,33 +548,33 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 44 (+18,9 % WoW) | MoM +5,5 %; RE 42 (+16,7 % WoW) | MoM +3,6 %; PS 30 (+25,0 % WoW) | MoM +9,4 %."
+            "text": "IO 65 (+32,7 % WoW) | MoM +6,1 %; RE 64 (+36,2 % WoW) | MoM +4,7 %; PS 33 (-10,8 % WoW) | MoM +3,2 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: SUMBAWA +6 (+23,1 %) | PS: SUMBAWA +3 (+16,7 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: SUMBAWA +19 (+59,4 %) | PS: SUMBAWA BARAT -1 (-9,1 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: SUMBAWA BARAT +0 (+0,0 %) | PS: SUMBAWA BARAT +3 (+50,0 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: SUMBAWA BARAT -2 (-13,3 %) | PS: SUMBAWA -3 (-11,5 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 71,4% (+4,7 pp WoW); IO to RE 95,5% (-1,8 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 51,6% (-27,1 pp WoW); IO to RE 98,5% (+2,6 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 12 (+0,0 % WoW); Active PS 13 (+18,2 % WoW); DJP 56 (+3,7 % WoW); RE Agency 37 (+23,3 % WoW); RE GraPARI 3 (-40,0 % WoW); PS Agency 28 (+33,3 % WoW); PS GraPARI 0 (-100,0 % WoW)."
+            "text": "Active RE 15 (+7,1 % WoW); Active PS 14 (+7,7 % WoW); DJP 86 (-30,1 % WoW); RE Agency 57 (+50,0 % WoW); RE GraPARI 4 (-42,9 % WoW); PS Agency 31 (-3,1 % WoW); PS GraPARI 0 (-100,0 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Jaga kenaikan RE/PS dan monitor wilayah yang mulai melemah; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review RE SUMBAWA BARAT; Review PS SUMBAWA; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       }
     },
     "SUMBAWA TIMUR": {
-      "png": "weekly_reports/2026-12-22/INARA_WEEKLY_WOK_SUMBAWA_TIMUR.png",
+      "png": "weekly_reports/2026-12-23/INARA_WEEKLY_WOK_SUMBAWA_TIMUR.png",
       "insight": {
         "name": "SUMBAWA TIMUR",
         "level": "WOK",
@@ -582,27 +582,27 @@
         "sections": [
           {
             "title": "Performance Overview",
-            "text": "IO 50 (+11,1 % WoW) | MoM -16,6 %; RE 48 (+9,1 % WoW) | MoM -16,3 %; PS 42 (+27,3 % WoW) | MoM -15,9 %."
+            "text": "IO 75 (-3,8 % WoW) | MoM -17,4 %; RE 73 (+5,8 % WoW) | MoM -17,0 %; PS 61 (+27,1 % WoW) | MoM -15,3 %."
           },
           {
             "title": "Top Performance",
-            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: KOTA BIMA +3 (+18,8 %), BIMA +1 (+7,7 %) | PS: KOTA BIMA +5 (+50,0 %), BIMA +4 (+30,8 %)"
+            "text": "Top Kabupaten/Kota berdasarkan gap absolut WoW. RE: BIMA +5 (+25,0 %), KOTA BIMA +0 (+0,0 %) | PS: KOTA BIMA +7 (+46,7 %), BIMA +5 (+26,3 %)"
           },
           {
             "title": "Bottom Performance",
-            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: DOMPU +0 (+0,0 %) | PS: DOMPU +0 (+0,0 %)"
+            "text": "Bottom Kabupaten/Kota berdasarkan gap absolut WoW. RE: DOMPU -1 (-4,5 %) | PS: DOMPU +1 (+7,1 %)"
           },
           {
             "title": "Conversion",
-            "text": "PS to RE 87,5% (+12,5 pp WoW); IO to RE 96,0% (-1,8 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
+            "text": "PS to RE 83,6% (+14,0 pp WoW); IO to RE 97,3% (+8,8 pp WoW). Rasio adalah indikator agregat periode, bukan bukti penyebab keterlambatan instalasi."
           },
           {
             "title": "SF & Channel Driver",
-            "text": "Active RE 21 (+0,0 % WoW); Active PS 17 (-10,5 % WoW); DJP 124 (+25,3 % WoW); RE Agency 29 (-6,5 % WoW); RE GraPARI 12 (+33,3 % WoW); PS Agency 30 (+3,4 % WoW); PS GraPARI 11 (+450,0 % WoW)."
+            "text": "Active RE 25 (-7,4 % WoW); Active PS 24 (+4,3 % WoW); DJP 254 (-0,8 % WoW); RE Agency 46 (-9,8 % WoW); RE GraPARI 17 (+30,8 % WoW); PS Agency 45 (+12,5 % WoW); PS GraPARI 14 (+180,0 % WoW)."
           },
           {
             "title": "Action Focus",
-            "text": "Jaga kenaikan RE/PS dan monitor wilayah yang mulai melemah; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
+            "text": "Review RE DOMPU; Periksa realisasi RE–PS dan kendala operasional bersama pengelola wilayah; penyebab belum terkonfirmasi."
           }
         ]
       }
